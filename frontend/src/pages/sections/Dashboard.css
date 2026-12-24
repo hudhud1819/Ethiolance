@@ -1,0 +1,281 @@
+.freelancer-dashboard-home {
+  width: 100%;
+  color: #202124;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.freelancer-dashboard-home button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.freelancer-dashboard-welcome,
+.freelancer-dashboard-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.freelancer-dashboard-welcome { margin: 4px 0 25px; }
+.freelancer-dashboard-header-actions { display: inline-flex; align-items: center; gap: 10px; }
+.freelancer-dashboard-refresh { display: grid; width: 40px; height: 40px; place-items: center; border: 1px solid #eae5dc; border-radius: 9px; background: #fff; color: #85611e; }
+.freelancer-dashboard-refresh:disabled { opacity: .55; cursor: wait; }
+.freelancer-dashboard-error { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 15px; padding: 11px 13px; border: 1px solid #eccaca; border-radius: 9px; background: #fff7f7; color: #963c3c; font-size: 11px; }
+.freelancer-dashboard-error button { border: 0; background: transparent; color: #8c3333; font-size: 10px; font-weight: 750; }
+.freelancer-dashboard-eyebrow { color: #9b6b18; font-size: 10px; font-weight: 800; letter-spacing: 1.45px; }
+.freelancer-dashboard-welcome h1 { margin: 7px 0 5px; color: #171717; font-size: clamp(25px, 3vw, 32px); font-weight: 800; letter-spacing: -0.8px; }
+.freelancer-dashboard-welcome p,
+.freelancer-dashboard-section-heading p { margin: 0; color: #777; font-size: 13px; line-height: 1.55; }
+
+.freelancer-dashboard-primary-action,
+.freelancer-dashboard-empty-state button {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 17px;
+  border: 1px solid #d99a25;
+  border-radius: 8px;
+  background: #f4ad28;
+  color: #171717;
+  font-size: 12px;
+  font-weight: 750;
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.freelancer-dashboard-primary-action:hover,
+.freelancer-dashboard-empty-state button:hover { background: #e8a01c; transform: translateY(-1px); }
+
+.freelancer-dashboard-profile-strength {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  margin: -7px 0 23px;
+  padding: 18px 20px;
+  border: 1px solid #eadfc9;
+  border-radius: 12px;
+  background: linear-gradient(110deg, #fffaf0, #fff 70%);
+  box-shadow: 0 4px 16px rgba(25, 25, 25, 0.035);
+}
+
+.freelancer-dashboard-profile-strength-icon {
+  display: grid;
+  width: 43px;
+  height: 43px;
+  place-items: center;
+  border: 1px solid #f0dfbd;
+  border-radius: 12px;
+  background: #fff2d4;
+  color: #ad7613;
+}
+
+.freelancer-dashboard-profile-strength-content { min-width: 0; }
+
+.freelancer-dashboard-profile-strength-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.freelancer-dashboard-profile-strength-heading h2 {
+  margin: 3px 0 3px;
+  color: #202124;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.freelancer-dashboard-profile-strength-heading p {
+  margin: 0;
+  color: #777;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.freelancer-dashboard-profile-strength-heading > strong {
+  flex: 0 0 auto;
+  color: #9b6b18;
+  font-size: 22px;
+  font-weight: 850;
+}
+
+.freelancer-dashboard-profile-progress {
+  height: 6px;
+  overflow: hidden;
+  margin-top: 12px;
+  border-radius: 10px;
+  background: #eee9df;
+}
+
+.freelancer-dashboard-profile-progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #d99a25, #f4ad28);
+  transition: width 220ms ease;
+}
+
+.freelancer-dashboard-complete-profile {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 14px;
+  border: 1px solid #d99a25;
+  border-radius: 8px;
+  background: #f4ad28;
+  color: #171717;
+  font-size: 11px;
+  font-weight: 750;
+  white-space: nowrap;
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.freelancer-dashboard-complete-profile:hover {
+  transform: translateY(-1px);
+  background: #e8a01c;
+}
+
+.freelancer-dashboard-overview {
+  display: grid;
+  grid-template-columns: minmax(210px, 0.72fr) minmax(0, 2fr);
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.freelancer-dashboard-balance,
+.freelancer-dashboard-metric,
+.freelancer-dashboard-card {
+  border: 1px solid #ece8e1;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 4px 16px rgba(25, 25, 25, 0.035);
+}
+
+.freelancer-dashboard-balance {
+  display: flex;
+  min-height: 142px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 20px 22px;
+  background: #fff9ed;
+}
+
+.freelancer-dashboard-balance-heading { display: flex; align-items: center; gap: 9px; color: #68645e; font-size: 11px; font-weight: 650; }
+.freelancer-dashboard-balance > strong { margin: 12px 0 10px; color: #171717; font-size: 25px; letter-spacing: -0.6px; }
+.freelancer-dashboard-balance > button,
+.freelancer-dashboard-section-heading > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #805500;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.freelancer-dashboard-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.freelancer-dashboard-metric { display: flex; min-width: 0; min-height: 142px; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 17px; }
+.freelancer-dashboard-metric > div { display: flex; flex-direction: column; gap: 5px; }
+.freelancer-dashboard-metric strong { color: #202124; font-size: 23px; line-height: 1; }
+.freelancer-dashboard-metric > div > span { color: #737373; font-size: 10px; font-weight: 650; line-height: 1.4; }
+.freelancer-dashboard-metric > div > small { color: #9a9da4; font-size: 9px; }
+
+.freelancer-dashboard-icon {
+  display: inline-flex;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border-radius: 11px;
+}
+.freelancer-dashboard-icon.gold { background: #fff2d4; color: #ad7613; }
+.freelancer-dashboard-icon.green { background: #e8f5eb; color: #398252; }
+.freelancer-dashboard-icon.purple { background: #f1ebfa; color: #7958a8; }
+.freelancer-dashboard-icon.blue { background: #eaf2fb; color: #4d78ac; }
+
+.freelancer-dashboard-section-heading { margin-bottom: 14px; }
+.freelancer-dashboard-section-heading h2 { margin: 5px 0 0; color: #202124; font-size: 18px; font-weight: 800; letter-spacing: -0.3px; }
+
+.freelancer-dashboard-work-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.75fr); align-items: start; gap: 15px; }
+.freelancer-dashboard-card { min-width: 0; padding: 20px; }
+.freelancer-dashboard-card-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.freelancer-dashboard-card-heading > div { display: flex; min-width: 0; align-items: center; gap: 11px; }
+.freelancer-dashboard-card-heading h2,
+.freelancer-dashboard-card-title h2 { margin: 0; color: #202124; font-size: 14px; font-weight: 800; }
+.freelancer-dashboard-card-heading p,
+.freelancer-dashboard-card-title p { margin: 4px 0 0; color: #858585; font-size: 10px; line-height: 1.45; }
+.freelancer-dashboard-card-heading > button { display: inline-flex; width: 33px; height: 33px; flex: 0 0 auto; align-items: center; justify-content: center; border: 1px solid #eee8df; border-radius: 50%; background: #fff; color: #555; }
+.freelancer-dashboard-card-heading > button:hover { background: #fff6e5; border-color: #ecd6a8; color: #805500; }
+
+.freelancer-dashboard-empty-state { display: flex; min-height: 250px; flex-direction: column; align-items: center; justify-content: center; padding: 24px 15px 15px; text-align: center; }
+.freelancer-dashboard-empty-icon { display: grid; width: 48px; height: 48px; place-items: center; margin-bottom: 13px; border-radius: 14px; background: #f5f7fa; color: #758397; }
+.freelancer-dashboard-empty-state h3 { margin: 0 0 6px; color: #303238; font-size: 14px; }
+.freelancer-dashboard-empty-state p { max-width: 310px; margin: 0 0 15px; color: #7a7d82; font-size: 11px; line-height: 1.6; }
+.freelancer-dashboard-empty-state button { min-height: 37px; padding: 0 13px; font-size: 11px; }
+
+.freelancer-dashboard-side-stack { display: flex; flex-direction: column; gap: 15px; }
+.freelancer-dashboard-earnings-amount { display: block; margin: 24px 0 5px; color: #202124; font-size: 24px; letter-spacing: -0.4px; }
+.freelancer-dashboard-earnings-note { margin: 0; color: #858585; font-size: 10px; line-height: 1.5; }
+.freelancer-dashboard-shortcuts { padding-bottom: 10px; }
+.freelancer-dashboard-card-title { margin-bottom: 9px; }
+.freelancer-dashboard-shortcut-list { display: flex; flex-direction: column; }
+.freelancer-dashboard-shortcut-list > button { display: flex; min-width: 0; align-items: center; gap: 10px; padding: 11px 0; border: 0; border-top: 1px solid #f0efed; background: transparent; text-align: left; }
+.freelancer-dashboard-shortcut-icon { display: grid; width: 32px; height: 32px; flex: 0 0 auto; place-items: center; border-radius: 9px; background: #f7f5f1; color: #786747; }
+.freelancer-dashboard-shortcut-copy { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 3px; }
+.freelancer-dashboard-shortcut-copy strong { color: #333; font-size: 10px; }
+.freelancer-dashboard-shortcut-copy small { color: #888; font-size: 9px; }
+.freelancer-dashboard-shortcut-list > button > svg { color: #929292; }
+.freelancer-dashboard-shortcut-list > button:hover .freelancer-dashboard-shortcut-copy strong { color: #805500; }
+.freelancer-dashboard-loading { display: flex; min-height: 150px; align-items: center; justify-content: center; gap: 9px; color: #838996; font-size: 11px; }
+.freelancer-dashboard-opportunity-list { padding-top: 12px; }
+.freelancer-dashboard-opportunity { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 12px; padding: 13px 2px; border-top: 1px solid #f0efed; }
+.freelancer-dashboard-opportunity > div { display: grid; min-width: 0; gap: 5px; }
+.freelancer-dashboard-opportunity > div strong { overflow: hidden; color: #303744; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+.freelancer-dashboard-opportunity > div span { color: #858a94; font-size: 9px; }
+.freelancer-dashboard-opportunity > b { color: #805500; font-size: 10px; white-space: nowrap; }
+.freelancer-dashboard-opportunity > button { display: grid; width: 30px; height: 30px; place-items: center; border: 1px solid #eee8df; border-radius: 50%; background: #fff; color: #805500; }
+
+.freelancer-dashboard-footer { display: flex; justify-content: space-between; gap: 12px; margin-top: 28px; padding: 17px 3px 4px; border-top: 1px solid #ece8e1; color: #898989; font-size: 10px; }
+.freelancer-dashboard-home button:focus-visible { outline: 3px solid rgba(217, 154, 37, 0.35); outline-offset: 3px; }
+
+@media (max-width: 1100px) {
+  .freelancer-dashboard-overview { grid-template-columns: 1fr; }
+  .freelancer-dashboard-balance { min-height: 125px; }
+  .freelancer-dashboard-metric { min-height: 120px; }
+}
+
+@media (max-width: 760px) {
+  .freelancer-dashboard-header-actions { align-self: stretch; }
+  .freelancer-dashboard-work-grid { grid-template-columns: 1fr; }
+  .freelancer-dashboard-side-stack { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .freelancer-dashboard-profile-strength { grid-template-columns: auto minmax(0, 1fr); }
+  .freelancer-dashboard-complete-profile { grid-column: 2; justify-self: start; }
+}
+
+@media (max-width: 560px) {
+  .freelancer-dashboard-welcome { align-items: flex-start; flex-direction: column; }
+  .freelancer-dashboard-primary-action { width: 100%; }
+  .freelancer-dashboard-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .freelancer-dashboard-metric { min-height: 105px; }
+  .freelancer-dashboard-section-heading { align-items: flex-start; }
+  .freelancer-dashboard-section-heading > button { white-space: nowrap; }
+  .freelancer-dashboard-side-stack { grid-template-columns: 1fr; }
+  .freelancer-dashboard-footer { flex-direction: column; }
+  .freelancer-dashboard-profile-strength { grid-template-columns: auto minmax(0, 1fr); gap: 12px; padding: 15px; }
+  .freelancer-dashboard-profile-strength-heading { align-items: flex-start; }
+  .freelancer-dashboard-profile-strength-heading p { max-width: 260px; }
+  .freelancer-dashboard-complete-profile { grid-column: 1 / -1; justify-self: stretch; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .freelancer-dashboard-home *, .freelancer-dashboard-home *::before, .freelancer-dashboard-home *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+}

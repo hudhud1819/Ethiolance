@@ -1,0 +1,1244 @@
+
+/* =====================================
+   REGISTER MODAL OVERLAY
+===================================== */
+
+.ethio-register-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(12, 15, 22, 0.65);
+  backdrop-filter: blur(8px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.ethio-register-overlay::-webkit-scrollbar {
+  display: none;
+  width: 0;
+}
+
+/* =====================================
+   REGISTER MODAL WINDOW
+===================================== */
+
+.ethio-register-page {
+  --gold: #e8a323;
+  --gold-dark: #a96a13;
+
+  position: relative;
+  isolation: isolate;
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  width: 100%;
+  max-width: 960px;
+  min-height: 620px;
+  max-height: calc(100vh - 48px);
+  height: auto;
+  margin: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+  border: 1px solid #e6e1dc;
+  border-radius: 18px;
+  background: #faf9f7;
+  color: #171d2a;
+  box-shadow: 0 25px 90px rgba(0, 0, 0, 0.3);
+  animation: ethioRegisterModalEnter 0.35s ease;
+}
+
+.ethio-register-page *,
+.ethio-register-page *::before,
+.ethio-register-page *::after {
+  box-sizing: border-box;
+}
+
+@keyframes ethioRegisterModalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =====================================
+   BACKGROUND DECORATIONS
+===================================== */
+
+.ethio-register-page::before,
+.ethio-register-page::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.ethio-register-page::before {
+  width: 500px;
+  height: 300px;
+  top: -205px;
+  left: -180px;
+  border-radius: 45%;
+  background: linear-gradient(
+    135deg,
+    #fff0c7,
+    #e6a52e,
+    #9b5c0a
+  );
+  transform: rotate(-35deg);
+}
+
+.ethio-register-page::after {
+  width: 650px;
+  height: 300px;
+  top: -250px;
+  left: -90px;
+  border: 2px solid rgba(255, 208, 104, 0.8);
+  border-radius: 45%;
+  transform: rotate(-35deg);
+}
+
+/* =====================================
+   DARK MODE
+===================================== */
+
+.ethio-register-overlay.ethio-register-dark-mode
+.ethio-register-page {
+  background: #15130f;
+  color: #f5f1e9;
+  border-color: #40382b;
+}
+
+.ethio-register-dark-mode .ethio-register-card {
+  background: rgba(33, 30, 25, 0.96);
+  border-color: #40382b;
+}
+
+.ethio-register-dark-mode .ethio-register-heading p,
+.ethio-register-dark-mode .ethio-register-login,
+.ethio-register-dark-mode .ethio-register-field label,
+.ethio-register-dark-mode .ethio-register-role-fieldset legend {
+  color: #c4bdaf;
+}
+
+.ethio-register-dark-mode .ethio-register-input-wrapper,
+.ethio-register-dark-mode .ethio-register-google-button {
+  background: #29251f;
+  border-color: #51483a;
+  color: #fff;
+}
+
+.ethio-register-dark-mode .ethio-register-input-wrapper input {
+  color: #fff;
+}
+
+.ethio-register-dark-mode .ethio-register-input-wrapper input::placeholder {
+  color: #aaa397;
+}
+
+.ethio-register-dark-mode .ethio-register-role-card {
+  background: #29251f;
+  border-color: #51483a;
+  color: #f5f1e9;
+}
+
+.ethio-register-dark-mode .ethio-register-role-card.selected {
+  background: rgba(217, 155, 36, 0.13);
+  border-color: #d99b24;
+}
+
+.ethio-register-dark-mode .ethio-register-role-description {
+  color: #c4bdaf;
+}
+
+.ethio-register-dark-mode .ethio-register-divider::before,
+.ethio-register-dark-mode .ethio-register-divider::after {
+  background: #51483a;
+}
+
+.ethio-register-dark-mode .ethio-register-divider span {
+  color: #c4bdaf;
+}
+
+.ethio-register-dark-mode .ethio-register-brand {
+  color: #f5f1e9;
+}
+
+.ethio-register-dark-mode .ethio-register-brand-accent {
+  color: #e8a323 !important;
+  -webkit-text-fill-color: #e8a323 !important;
+  background: none;
+}
+
+.ethio-register-dark-mode .ethio-register-brand-panel {
+  background: linear-gradient(
+    145deg,
+    #201b13,
+    #302416,
+    #17130e
+  );
+  border-left-color: #40382b;
+}
+
+.ethio-register-dark-mode .ethio-register-panel-eyebrow {
+  color: #efb846;
+}
+
+.ethio-register-dark-mode .ethio-register-brand-panel-content h2 {
+  color: #f5f1e9;
+}
+
+.ethio-register-dark-mode .ethio-register-brand-panel-content p {
+  color: #c4bdaf;
+}
+
+.ethio-register-dark-mode .ethio-register-close-button,
+.ethio-register-dark-mode .ethio-register-theme-toggle {
+  background: #29251f;
+  border-color: #51483a;
+  color: #fff;
+}
+
+.ethio-register-dark-mode .ethio-register-theme-toggle button {
+  color: #ddd4c5;
+}
+
+.ethio-register-dark-mode .ethio-register-theme-toggle button.active {
+  background: linear-gradient(135deg, #ffdc85, #efa91f);
+  color: #17130c;
+}
+
+/* =====================================
+   TOP CONTROLS
+===================================== */
+
+.ethio-register-theme-toggle {
+  position: fixed;
+  top: 18px;
+  right: 68px;
+  z-index: 10001;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid #e5e1e7;
+  border-radius: 50px;
+  background: #fff;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.ethio-register-theme-toggle button {
+  display: flex;
+  width: 31px;
+  height: 28px;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50px;
+  background: transparent;
+  color: #171d2a;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.ethio-register-theme-toggle button.active {
+  background: linear-gradient(135deg, #ffdc85, #efa91f);
+  color: #17130c;
+}
+
+.ethio-register-theme-toggle button svg {
+  width: 16px;
+  height: 16px;
+}
+
+.ethio-register-theme-toggle span {
+  display: none;
+}
+
+.ethio-register-close-button {
+  position: absolute;
+  top: 13px;
+  right: 13px;
+  z-index: 20;
+  display: flex;
+  width: 31px;
+  height: 31px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #e5e1e7;
+  border-radius: 50%;
+  background: #fff;
+  color: #171d2a;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ethio-register-close-button:hover {
+  background: #fff0d0;
+  color: #a96a13;
+  transform: rotate(90deg);
+}
+
+/* =====================================
+   REGISTRATION CARD
+===================================== */
+
+.ethio-register-card {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: 38px 36px 28px;
+  overflow: visible;
+  background: rgba(255, 255, 255, 0.72);
+  border-right: 1px solid #e6e1dc;
+}
+
+.ethio-register-verification-card {
+  justify-content: center;
+  padding-top: 48px;
+  padding-bottom: 40px;
+}
+
+.ethio-verification-icon {
+  display: grid;
+  width: 62px;
+  height: 62px;
+  place-items: center;
+  margin: 4px auto 18px;
+  border: 1px solid rgba(201, 142, 35, 0.3);
+  border-radius: 20px;
+  background: linear-gradient(145deg, #fff7e5, #f8e6bd);
+  color: #9a620d;
+  box-shadow: 0 10px 24px rgba(169, 106, 19, 0.12);
+}
+
+.ethio-verification-email {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 9px 13px;
+  overflow-wrap: anywhere;
+  border: 1px solid #eee2ca;
+  border-radius: 999px;
+  background: #fffaf0;
+  color: #765317;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.ethio-verification-email svg {
+  flex: 0 0 auto;
+  color: #b47714;
+}
+
+.ethio-register-input-wrapper input.ethio-verification-code {
+  padding: 0 10px;
+  text-align: center;
+  font-size: 21px;
+  font-weight: 750;
+  letter-spacing: 0.48em;
+  font-variant-numeric: tabular-nums;
+}
+
+.ethio-register-dark-mode .ethio-verification-icon {
+  border-color: #5d4929;
+  background: linear-gradient(145deg, #332b1d, #49371a);
+  color: #ffd47c;
+}
+
+.ethio-register-dark-mode .ethio-verification-email {
+  border-color: #51483a;
+  background: #29251f;
+  color: #f1d8a7;
+}
+
+.ethio-register-otp-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 100%;
+}
+
+.ethio-register-otp-inputs {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin: 5px 0;
+}
+
+.ethio-register-otp-inputs input {
+  width: 43px;
+  height: 49px;
+  border: 1.5px solid #dedde5;
+  border-radius: 11px;
+  outline: none;
+  background: #fff;
+  color: #171d2a;
+  font-size: 21px;
+  font-weight: 750;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+.ethio-register-otp-inputs input:focus {
+  border-color: #d99b24;
+  background: #fffcf5;
+  box-shadow: 0 0 0 4px rgba(217, 155, 36, 0.13);
+  transform: translateY(-2px);
+}
+
+.ethio-register-otp-inputs input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.ethio-register-otp-security {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+  color: #858b98;
+  font-size: 11px;
+}
+
+.ethio-register-otp-security svg {
+  flex-shrink: 0;
+  color: #bd8018;
+}
+
+.ethio-register-dark-mode .ethio-register-otp-inputs input {
+  border-color: #51483a;
+  background: #29251f;
+  color: #fff;
+}
+
+.ethio-register-dark-mode .ethio-register-otp-inputs input:focus {
+  border-color: #e8a323;
+  background: #332c20;
+}
+
+.ethio-register-dark-mode .ethio-register-otp-security {
+  color: #c4bdaf;
+}
+
+/* =====================================
+   BRAND LOGO
+===================================== */
+
+.ethio-register-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 auto 13px;
+  color: #171d2a !important;
+  font-size: 25px;
+  font-weight: 850;
+  letter-spacing: -1px;
+  text-decoration: none;
+}
+
+.ethio-register-brand-logo {
+  display: block;
+  width: auto;
+  height: 43px;
+  max-width: 65px;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 12px rgba(190, 135, 31, 0.12));
+}
+
+.ethio-register-brand > span {
+  white-space: nowrap;
+  color: inherit;
+}
+
+.ethio-register-brand-accent {
+  color: #c69a45 !important;
+  -webkit-text-fill-color: #c69a45 !important;
+  background: none !important;
+}
+
+/* =====================================
+   HEADING
+===================================== */
+
+.ethio-register-heading {
+  margin-bottom: 17px;
+  text-align: center;
+}
+
+.ethio-register-heading h1 {
+  margin: 0;
+  color: inherit;
+  font-size: 25px;
+  font-weight: 750;
+  letter-spacing: -0.7px;
+}
+
+.ethio-register-heading p {
+  margin: 6px 0 0;
+  color: #596174;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* =====================================
+   GOOGLE REGISTRATION
+===================================== */
+
+.ethio-register-social-section {
+  margin-bottom: 15px;
+}
+
+.ethio-register-google-button {
+  display: flex;
+  width: 100%;
+  height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  border: 1.5px solid #dedde5;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.7);
+  color: #171d2a;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.ethio-register-google-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: #d99b24;
+  box-shadow: 0 5px 15px rgba(190, 130, 20, 0.12);
+}
+
+.ethio-register-google-button svg {
+  flex-shrink: 0;
+}
+
+.ethio-register-google-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* =====================================
+   DIVIDER
+===================================== */
+
+.ethio-register-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 17px;
+}
+
+.ethio-register-divider::before,
+.ethio-register-divider::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: #d5d3d9;
+}
+
+.ethio-register-divider span {
+  color: #85899a;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  white-space: nowrap;
+}
+
+/* =====================================
+   FORM
+===================================== */
+
+.ethio-register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ethio-register-name-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 11px;
+}
+
+.ethio-register-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.ethio-register-field label {
+  color: #596174;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.ethio-register-input-wrapper {
+  display: flex;
+  width: 100%;
+  height: 42px;
+  align-items: center;
+  gap: 9px;
+  padding: 0 11px;
+  border: 1.5px solid #dedde5;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.7);
+  color: #171d2a;
+  transition: all 0.25s ease;
+}
+
+.ethio-register-input-wrapper:focus-within {
+  border-color: #d99b24;
+  box-shadow: 0 0 0 4px rgba(217, 155, 36, 0.12);
+}
+
+.ethio-register-input-wrapper > svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+.ethio-register-input-wrapper input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #171d2a;
+  font-size: 12px;
+}
+
+.ethio-register-input-wrapper input::placeholder {
+  color: #9298aa;
+  font-size: 12px;
+}
+
+.ethio-register-password-toggle {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.ethio-register-password-toggle:hover {
+  color: #d99b24;
+}
+
+.ethio-register-password-toggle:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* =====================================
+   ACCOUNT TYPE
+===================================== */
+
+.ethio-register-role-fieldset {
+  min-width: 0;
+  margin: 3px 0 0;
+  padding: 0;
+  border: none;
+}
+
+.ethio-register-role-fieldset legend {
+  margin-bottom: 9px;
+  color: #596174;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ethio-register-role-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.ethio-register-role-card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 105px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 5px;
+  padding: 12px;
+  border: 1.5px solid #dedde5;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.75);
+  color: #171d2a;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.ethio-register-role-card:hover {
+  border-color: #d99b24;
+  transform: translateY(-2px);
+}
+
+.ethio-register-role-card.selected {
+  border-color: #d99b24;
+  background: rgba(217, 155, 36, 0.09);
+  box-shadow: 0 0 0 2px rgba(217, 155, 36, 0.1);
+}
+
+.ethio-register-role-card > svg {
+  color: #bd7b0c;
+  margin-bottom: 2px;
+}
+
+.ethio-register-role-card input {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 15px;
+  height: 15px;
+  accent-color: #d99b24;
+  cursor: pointer;
+}
+
+.ethio-register-role-title {
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.ethio-register-role-description {
+  color: #73798a;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+/* =====================================
+   SUBMIT BUTTON
+===================================== */
+
+.ethio-register-submit {
+  display: flex;
+  width: 100%;
+  min-height: 43px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 2px;
+  padding: 0 15px;
+  border: none;
+  border-radius: 11px;
+  background: linear-gradient(
+    105deg,
+    #ffc94f,
+    #e8a52b 55%,
+    #a96a13
+  );
+  color: #211707;
+  font-size: 13px;
+  font-weight: 750;
+  box-shadow: 0 8px 20px rgba(194, 130, 23, 0.25);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.ethio-register-submit:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px rgba(194, 130, 23, 0.35);
+}
+
+.ethio-register-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* =====================================
+   MESSAGES
+===================================== */
+
+.ethio-register-message {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid #f2bcbc;
+  border-radius: 10px;
+  background: #fff0f0;
+  color: #a52b2b;
+  font-size: 11px;
+  line-height: 1.5;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.ethio-register-message.success {
+  border-color: #b7d9bd;
+  background: #edf8ef;
+  color: #286a36;
+}
+
+.ethio-register-message.info {
+  border-color: #ead6ad;
+  background: #fff8e9;
+  color: #765317;
+}
+
+.ethio-register-dark-mode .ethio-register-message.info {
+  border-color: #66512e;
+  background: #302719;
+  color: #f1d8a7;
+}
+
+.ethio-register-back-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin: 14px auto 0;
+  padding: 4px 8px;
+  border: 0;
+  background: transparent;
+  color: #8b5609;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.ethio-register-resend {
+  margin: 14px 0 0;
+  color: #596174;
+  font-size: 12px;
+  text-align: center;
+}
+
+.ethio-register-resend button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #8b5609;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.ethio-register-resend button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+/* =====================================
+   LOGIN LINK
+===================================== */
+
+.ethio-register-login {
+  margin: 15px 0 0;
+  color: #171d2a;
+  font-size: 11px;
+  text-align: center;
+}
+
+.ethio-register-login a {
+  margin-left: 4px;
+  color: #bd7b0c;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.ethio-register-login a:hover {
+  color: #e5a52b;
+  text-decoration: underline;
+}
+
+/* =====================================
+   BRANDING PANEL
+===================================== */
+
+.ethio-register-brand-panel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 55px 28px 35px;
+  overflow: hidden;
+  border-left: 1px solid #e6e1dc;
+  background: linear-gradient(
+    145deg,
+    #fff5df,
+    #f9e8c5 50%,
+    #f3d9a5
+  );
+}
+
+.ethio-register-brand-panel::before {
+  content: "";
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  top: -150px;
+  right: -160px;
+  border: 2px solid rgba(201, 142, 35, 0.3);
+  border-radius: 50%;
+}
+
+.ethio-register-brand-panel::after {
+  content: "";
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  bottom: -145px;
+  left: -130px;
+  border: 2px solid rgba(201, 142, 35, 0.3);
+  border-radius: 50%;
+}
+
+.ethio-register-brand-panel-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 290px;
+  text-align: center;
+}
+
+.ethio-register-panel-eyebrow {
+  display: inline-block;
+  margin-bottom: 19px;
+  color: #a96a13;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.ethio-register-brand-panel-content h2 {
+  margin: 0;
+  color: #272116;
+  font-size: 27px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.8px;
+}
+
+.ethio-register-brand-panel-content p {
+  margin: 17px 0 0;
+  color: #685b45;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* =====================================
+   BRAND PANEL DECORATION
+===================================== */
+
+.ethio-register-panel-decoration {
+  position: relative;
+  display: flex;
+  width: 170px;
+  height: 170px;
+  align-items: center;
+  justify-content: center;
+  margin: 30px auto 0;
+}
+
+.ethio-register-decoration-circle {
+  position: absolute;
+  border: 1px solid rgba(180, 119, 20, 0.45);
+  border-radius: 50%;
+}
+
+.ethio-register-circle-one {
+  width: 155px;
+  height: 155px;
+}
+
+.ethio-register-circle-two {
+  width: 115px;
+  height: 115px;
+  border-style: dashed;
+  animation: ethioRegisterRotate 18s linear infinite;
+}
+
+.ethio-register-decoration-icon {
+  display: flex;
+  width: 75px;
+  height: 75px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(201, 142, 35, 0.5);
+  border-radius: 23px;
+  background: linear-gradient(135deg, #ffdc85, #e8a52b);
+  color: #6d4309;
+  box-shadow: 0 12px 30px rgba(169, 106, 19, 0.2);
+  transform: rotate(-8deg);
+}
+
+@keyframes ethioRegisterRotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =====================================
+   HIDE SCROLLBARS
+===================================== */
+
+.ethio-register-page,
+.ethio-register-card {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.ethio-register-page::-webkit-scrollbar,
+.ethio-register-card::-webkit-scrollbar {
+  display: none;
+}
+
+/* =====================================
+   RESPONSIVE - TABLET
+===================================== */
+
+@media (max-width: 800px) {
+  .ethio-register-overlay {
+    align-items: flex-start;
+    padding: 20px 12px;
+  }
+
+  .ethio-register-page {
+    display: block;
+    max-width: 480px;
+    min-height: auto;
+    max-height: none;
+    margin: 0 auto;
+    overflow: visible;
+    border-radius: 20px;
+  }
+
+  .ethio-register-card {
+    width: 100%;
+    min-height: auto;
+    padding: 65px 25px 25px;
+    overflow: visible;
+    border-right: none;
+  }
+
+  .ethio-register-verification-card {
+    padding-top: 65px;
+  }
+
+  .ethio-register-brand-panel {
+    display: none;
+  }
+
+  .ethio-register-theme-toggle {
+    top: 20px;
+    right: 63px;
+  }
+
+  .ethio-register-close-button {
+    position: fixed;
+    top: 20px;
+    right: 19px;
+  }
+
+  .ethio-register-brand-logo {
+    height: 43px;
+  }
+
+  .ethio-register-heading h1 {
+    font-size: 24px;
+  }
+}
+
+/* =====================================
+   RESPONSIVE - MOBILE
+===================================== */
+
+@media (max-width: 480px) {
+  .ethio-register-overlay {
+    padding: 8px;
+  }
+
+  .ethio-register-page {
+    border-radius: 17px;
+  }
+
+  .ethio-register-card {
+    padding: 62px 17px 22px;
+  }
+
+  .ethio-register-verification-card {
+    padding-top: 62px;
+  }
+
+  .ethio-register-brand {
+    gap: 8px;
+    margin-bottom: 12px;
+    font-size: 23px;
+  }
+
+  .ethio-register-brand-logo {
+    height: 39px;
+    max-width: 55px;
+  }
+
+  .ethio-register-heading {
+    margin-bottom: 15px;
+  }
+
+  .ethio-register-heading h1 {
+    font-size: 22px;
+  }
+
+  .ethio-register-heading p {
+    font-size: 11px;
+  }
+
+  .ethio-verification-icon {
+    width: 56px;
+    height: 56px;
+    margin-bottom: 15px;
+  }
+
+  .ethio-verification-email {
+    max-width: 100%;
+    font-size: 11px;
+  }
+
+  .ethio-register-otp-inputs {
+    gap: 6px;
+  }
+
+  .ethio-register-otp-inputs input {
+    width: 39px;
+    height: 45px;
+    font-size: 19px;
+  }
+
+  .ethio-register-input-wrapper input.ethio-verification-code {
+    font-size: 19px;
+    letter-spacing: 0.38em;
+  }
+
+  .ethio-register-form {
+    gap: 11px;
+  }
+
+  .ethio-register-name-grid {
+    gap: 8px;
+  }
+
+  .ethio-register-field {
+    gap: 5px;
+  }
+
+  .ethio-register-field label,
+  .ethio-register-role-fieldset legend {
+    font-size: 10px;
+  }
+
+  .ethio-register-input-wrapper {
+    height: 41px;
+    gap: 7px;
+    padding: 0 9px;
+  }
+
+  .ethio-register-input-wrapper > svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .ethio-register-input-wrapper input {
+    font-size: 11px;
+  }
+
+  .ethio-register-role-options {
+    gap: 8px;
+  }
+
+  .ethio-register-role-card {
+    min-height: 100px;
+    padding: 10px;
+  }
+
+  .ethio-register-role-title {
+    font-size: 10px;
+  }
+
+  .ethio-register-role-description {
+    font-size: 9px;
+  }
+
+  .ethio-register-google-button {
+    height: 41px;
+    font-size: 12px;
+  }
+
+  .ethio-register-submit {
+    min-height: 42px;
+    font-size: 12px;
+  }
+
+  .ethio-register-login {
+    font-size: 10px;
+  }
+
+  .ethio-register-theme-toggle {
+    top: 17px;
+    right: 58px;
+  }
+
+  .ethio-register-close-button {
+    top: 17px;
+    right: 14px;
+  }
+}
+
+/* =====================================
+   VERY SMALL SCREENS
+===================================== */
+
+@media (max-width: 350px) {
+  .ethio-register-name-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ethio-register-role-options {
+    grid-template-columns: 1fr;
+  }
+
+  .ethio-register-role-card {
+    min-height: 85px;
+  }
+
+  .ethio-register-divider span {
+    font-size: 9px;
+  }
+}

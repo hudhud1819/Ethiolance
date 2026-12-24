@@ -1,0 +1,508 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id               Int       @id @default(autoincrement())
+  email            String    @unique
+  password         String
+  firstName        String
+  lastName         String
+  phone            String?   @unique
+  role             UserRole  @default(FREELANCER)
+  isVerified       Boolean   @default(false)
+  isSuspended      Boolean   @default(false)
+  suspensionReason String?
+  suspendedAt      DateTime?
+
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  tokenVersion Int      @default(0)
+  googleId     String?  @unique
+
+  clientProfile        ClientProfile?
+  contractAsClient     Contract[]          @relation("ClientContracts")
+  contractAsFreelancer Contract[]          @relation("FreelancerContracts")
+  freelancerProfile    FreelancerProfile?
+  jobs                 Job[]
+  loginOtps            LoginOtp[]
+  passwordResetToken   PasswordResetToken?
+  proposals            Proposal[]
+  registrationOtp      RegistrationOtp?
+  trustedDevices       TrustedDevice[]
+
+  conversationsAsClient     Conversation[]     @relation("ClientConversations")
+  conversationsAsFreelancer Conversation[]     @relation("FreelancerConversations")
+  sentMessages              Message[]
+  messageViolations         MessageViolation[] @relation("MessageViolations")
+  notifications             Notification[]
+  reviewsGiven              Review[]           @relation("ReviewsGiven")
+  reviewsReceived           Review[]           @relation("ReviewsReceived")
+
+  disputesRaised   Dispute[] @relation("DisputesRaised")
+  disputesResolved Dispute[] @relation("DisputesResolved")
+}
+
+model Job {
+  id             Int             @id @default(autoincrement())
+  title          String
+  description    String
+  status         JobStatus       @default(OPEN)
+  clientId       Int
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  attachments    String[]        @default([])
+  categoryId     Int
+  contractType   JobContractType
+  deadline       DateTime
+  fixedBudget    Float?
+  hourlyMaxRate  Float?
+  hourlyMinRate  Float?
+  requiredSkills String[]        @default([])
+  isRemote       Boolean         @default(false)
+  location       String?
+  category       JobCategory     @relation(fields: [categoryId], references: [id])
+  client         User            @relation(fields: [clientId], references: [id])
+  proposals      Proposal[]
+
+  conversations Conversation[]
+}
+
+model JobCategory {
+  id        Int      @id @default(autoincrement())
+  name      String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  jobs      Job[]
+}
+
+model Proposal {
+  id           Int            @id @default(autoincrement())
+  coverLetter  String
+  bidAmount    Float
+  deliveryTime Int
+  status       ProposalStatus @default(PENDING)
+  freelancerId Int
+  jobId        Int
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+  contract     Contract?
+  freelancer   User           @relation(fields: [freelancerId], references: [id])
+  job          Job            @relation(fields: [jobId], references: [id])
+
+  @@unique([freelancerId, jobId])
+}
+
+model Contract {
+  id               Int              @id @default(autoincrement())
+  proposalId       Int              @unique
+  clientId         Int              @map("clinetId")
+  freelancerId     Int
+  totalAmount      Float
+  startDate        DateTime?
+  status           ContractStatus   @default(PENDING)
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+  dueDate          DateTime?
+  paymentStructure PaymentStructure @default(MILESTONE)
+  client           User             @relation("ClientContracts", fields: [clientId], references: [id])
+  freelancer       User             @relation("FreelancerContracts", fields: [freelancerId], references: [id])
+  proposal         Proposal         @relation(fields: [proposalId], references: [id])
+
+  milestones      Milestone[]
+  payment         Payment?
+  workSubmissions WorkSubmission[]
+  reviews         Review[]
+  disputes        Dispute[]
+}
+
+model Milestone {
+  id              Int              @id @default(autoincrement())
+  title           String
+  amount          Float
+  dueDate         DateTime
+  status          MilestoneStatus  @default(PENDING)
+  contractId      Int
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  contract        Contract         @relation(fields: [contractId], references: [id])
+  payment         Payment?
+  workSubmissions WorkSubmission[]
+  disputes        Dispute[]
+}
+
+model Payment {
+  id          Int           @id @default(autoincrement())
+  milestoneId Int?          @unique
+  contractId  Int?          @unique
+  amount      Float
+  method      PaymentMethod @default(CHAPA)
+  txRef       String?       @unique
+  status      PaymentStatus @default(INITIATED)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  milestone   Milestone?    @relation(fields: [milestoneId], references: [id])
+  contract    Contract?     @relation(fields: [contractId], references: [id])
+
+  isFrozen     Boolean   @default(false)
+  frozenAt     DateTime?
+  freezeReason String?
+}
+
+model FreelancerProfile {
+  id              Int                       @id @default(autoincrement())
+  userId          Int                       @unique
+  headline        String?
+  bio             String?
+  location        String?
+  hourlyRate      Decimal?                  @db.Decimal(10, 2)
+  profileImageUrl String?
+  skills          String[]                  @default([])
+  createdAt       DateTime                  @default(now())
+  updatedAt       DateTime                  @updatedAt
+  certifications  FreelancerCertification[]
+  educations      FreelancerEducation[]
+  experiences     FreelancerExperience[]
+  user            User                      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  portfolioItems  PortfolioItem[]
+}
+
+model FreelancerExperience {
+  id                  Int               @id @default(autoincrement())
+  freelancerProfileId Int
+  jobTitle            String
+  company             String
+  location            String?
+  description         String?
+  startDate           DateTime?
+  endDate             DateTime?
+  isCurrent           Boolean           @default(false)
+  createdAt           DateTime          @default(now())
+  updatedAt           DateTime          @updatedAt
+  freelancerProfile   FreelancerProfile @relation(fields: [freelancerProfileId], references: [id], onDelete: Cascade)
+
+  @@index([freelancerProfileId])
+}
+
+model FreelancerEducation {
+  id                  Int               @id @default(autoincrement())
+  freelancerProfileId Int
+  institution         String
+  degree              String?
+  fieldOfStudy        String?
+  startDate           DateTime?
+  endDate             DateTime?
+  description         String?
+  createdAt           DateTime          @default(now())
+  updatedAt           DateTime          @updatedAt
+  freelancerProfile   FreelancerProfile @relation(fields: [freelancerProfileId], references: [id], onDelete: Cascade)
+
+  @@index([freelancerProfileId])
+}
+
+model FreelancerCertification {
+  id                  Int               @id @default(autoincrement())
+  freelancerProfileId Int
+  name                String
+  issuingOrganization String
+  issueDate           DateTime?
+  expiryDate          DateTime?
+  credentialId        String?
+  credentialUrl       String?
+  createdAt           DateTime          @default(now())
+  updatedAt           DateTime          @updatedAt
+  certificateUrl      String?
+  description         String?
+  freelancerProfile   FreelancerProfile @relation(fields: [freelancerProfileId], references: [id], onDelete: Cascade)
+
+  @@index([freelancerProfileId])
+}
+
+model PortfolioItem {
+  id                  Int               @id @default(autoincrement())
+  freelancerProfileId Int
+  title               String
+  description         String?
+  projectUrl          String?
+  technologies        String[]          @default([])
+  createdAt           DateTime          @default(now())
+  updatedAt           DateTime          @updatedAt
+  fileUrl             String?
+  freelancerProfile   FreelancerProfile @relation(fields: [freelancerProfileId], references: [id], onDelete: Cascade)
+
+  @@index([freelancerProfileId])
+}
+
+model ClientProfile {
+  id              Int      @id @default(autoincrement())
+  userId          Int      @unique
+  companyName     String?
+  location        String?
+  website         String?
+  bio             String?
+  profileImageUrl String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model LoginOtp {
+  id         Int       @id @default(autoincrement())
+  userId     Int
+  deviceId   String
+  otpHash    String
+  expiresAt  DateTime
+  attempts   Int       @default(0)
+  consumedAt DateTime?
+  createdAt  DateTime  @default(now())
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, deviceId])
+}
+
+model TrustedDevice {
+  id         Int      @id @default(autoincrement())
+  userId     Int
+  deviceId   String
+  deviceName String?
+  trustedAt  DateTime @default(now())
+  lastUsedAt DateTime @default(now())
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, deviceId])
+  @@index([userId])
+}
+
+model RegistrationOtp {
+  id         Int       @id @default(autoincrement())
+  userId     Int       @unique
+  otpHash    String
+  expiresAt  DateTime
+  attempts   Int       @default(0)
+  consumedAt DateTime?
+  createdAt  DateTime  @default(now())
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model PasswordResetToken {
+  id        Int       @id @default(autoincrement())
+  userId    Int       @unique
+  tokenHash String
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+enum UserRole {
+  FREELANCER
+  CLIENT
+  ADMIN
+}
+
+enum JobStatus {
+  OPEN
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+enum JobContractType {
+  HOURLY
+  FIXED_PRICE
+}
+
+enum ProposalStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+  SHORTLISTED
+  ARCHIVED
+}
+
+enum ContractStatus {
+  PENDING
+  ACTIVE
+  COMPLETED
+  CANCELLED
+}
+
+enum MilestoneStatus {
+  PENDING
+  IN_PROGRESS
+  DELIVERED
+  APPROVED
+  PAID
+}
+
+enum PaymentMethod {
+  CHAPA
+  TELEBIRR
+}
+
+enum PaymentStatus {
+  INITIATED
+  COMPLETED
+  FAILED
+}
+
+enum PaymentStructure {
+  SINGLE
+  MILESTONE
+}
+
+enum SubmissionStatus {
+  SUBMITTED
+  REVISION_REQUESTED
+  APPROVED
+}
+
+model WorkSubmission {
+  id          Int              @id @default(autoincrement())
+  contractId  Int
+  milestoneId Int?
+  description String
+  attachments String[]         @default([])
+  feedback    String?
+  status      SubmissionStatus @default(SUBMITTED)
+  submittedAt DateTime         @default(now())
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+
+  contract  Contract   @relation(fields: [contractId], references: [id])
+  milestone Milestone? @relation(fields: [milestoneId], references: [id])
+}
+
+model Conversation {
+  id           Int      @id @default(autoincrement())
+  clientId     Int
+  freelancerId Int
+  jobId        Int
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  client     User               @relation("ClientConversations", fields: [clientId], references: [id])
+  freelancer User               @relation("FreelancerConversations", fields: [freelancerId], references: [id])
+  job        Job                @relation(fields: [jobId], references: [id])
+  messages   Message[]
+  violations MessageViolation[]
+
+  @@unique([jobId, freelancerId])
+}
+
+model Message {
+  id             Int      @id @default(autoincrement())
+  conversationId Int
+  senderId       Int
+  content        String
+  isRead         Boolean  @default(false)
+  createdAt      DateTime @default(now())
+
+  conversation Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  sender       User         @relation(fields: [senderId], references: [id])
+}
+
+model MessageViolation {
+  id             Int      @id @default(autoincrement())
+  conversationId Int
+  senderId       Int
+  type           String
+  createdAt      DateTime @default(now())
+
+  conversation Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  sender       User         @relation("MessageViolations", fields: [senderId], references: [id])
+
+  @@index([conversationId, createdAt])
+  @@index([senderId, createdAt])
+}
+
+model Notification {
+  id          Int              @id @default(autoincrement())
+  recipientId Int
+  type        NotificationType
+  title       String
+  message     String
+  relatedId   Int?
+  relatedType String?
+  isRead      Boolean          @default(false)
+  createdAt   DateTime         @default(now())
+
+  recipient User @relation(fields: [recipientId], references: [id], onDelete: Cascade)
+
+  @@index([recipientId, isRead, createdAt])
+}
+
+enum NotificationType {
+  PROPOSAL_RECEIVED
+  PROPOSAL_ACCEPTED
+  PROPOSAL_REJECTED
+  CONTRACT_OFFERED
+  CONTRACT_ACCEPTED
+  NEW_MESSAGE
+  PAYMENT_COMPLETED
+  MILESTONE_SUBMITTED
+  WORK_APPROVED
+  WORK_REVISION_REQUESTED
+}
+
+model Review {
+  id         Int      @id @default(autoincrement())
+  contractId Int
+  reviewerId Int
+  revieweeId Int
+  rating     Int
+  comment    String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  contract Contract @relation(fields: [contractId], references: [id], onDelete: Cascade)
+  reviewer User     @relation("ReviewsGiven", fields: [reviewerId], references: [id])
+  reviewee User     @relation("ReviewsReceived", fields: [revieweeId], references: [id])
+
+  @@unique([contractId, reviewerId])
+  @@index([revieweeId, createdAt])
+}
+
+model Dispute {
+  id           Int                @id @default(autoincrement())
+  contractId   Int
+  milestoneId  Int?
+  raisedById   Int
+  resolvedById Int?
+  reason       String
+  description  String
+  evidenceUrls String[]           @default([])
+  status       DisputeStatus      @default(OPEN)
+  resolution   DisputeResolution?
+  adminNote    String?
+  createdAt    DateTime           @default(now())
+  updatedAt    DateTime           @updatedAt
+  resolvedAt   DateTime?
+
+  contract   Contract   @relation(fields: [contractId], references: [id])
+  milestone  Milestone? @relation(fields: [milestoneId], references: [id])
+  raisedBy   User       @relation("DisputesRaised", fields: [raisedById], references: [id])
+  resolvedBy User?      @relation("DisputesResolved", fields: [resolvedById], references: [id])
+
+  @@index([contractId])
+  @@index([milestoneId])
+  @@index([raisedById])
+  @@index([status, createdAt])
+}
+
+enum DisputeStatus {
+  OPEN
+  UNDER_REVIEW
+  RESOLVED_FOR_FREELANCER
+  RESOLVED_FOR_CLIENT
+  CLOSED
+}
+
+enum DisputeResolution {
+  RELEASE_TO_FREELANCER
+  REFUND_TO_CLIENT
+}

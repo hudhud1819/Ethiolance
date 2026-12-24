@@ -1,0 +1,224 @@
+.freelancer-contracts-page {
+  min-height: 100%;
+  padding: clamp(20px, 3vw, 34px);
+  color: #24211d;
+}
+
+.freelancer-contracts-heading {
+  margin-bottom: 24px;
+}
+
+.freelancer-contracts-heading > div > span {
+  color: #9a6b16;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.freelancer-contracts-heading h1 {
+  margin: 6px 0;
+  color: #1d2431;
+  font-size: clamp(25px, 3vw, 31px);
+  font-weight: 800;
+  letter-spacing: -0.7px;
+}
+
+.freelancer-contracts-heading p {
+  margin: 0;
+  color: #727987;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.freelancer-contracts-refresh { display: grid; width: 40px; height: 40px; place-items: center; border: 1px solid #ebe8e1; border-radius: 9px; background: #fff; color: #9a6b16; cursor: pointer; }
+.freelancer-contracts-error { margin: 0 0 16px; color: #a33232; font-size: 13px; }
+.freelancer-contracts-list { display: grid; gap: 14px; }
+.freelancer-contract-card { padding: 20px; border: 1px solid #ebe8e1; border-radius: 14px; background: #fff; box-shadow: 0 4px 16px rgba(38, 34, 26, 0.03); }
+.freelancer-contract-card-heading { display: flex; align-items: center; gap: 12px; }
+.freelancer-contract-card-heading > svg { flex: 0 0 auto; color: #a87519; }
+.freelancer-contract-card-heading h2 { margin: 0 0 4px; color: #222a39; font-size: 16px; }
+.freelancer-contract-card-heading div > span { color: #727987; font-size: 11px; }
+.freelancer-contract-status { margin-left: auto; padding: 6px 9px; border-radius: 999px; background: #fff1d5; color: #805b13; font-size: 10px; font-weight: 800; white-space: nowrap; }
+.freelancer-contract-status.active { background: #e8f7ed; color: #26713d; }
+.freelancer-contract-details { display: flex; flex-wrap: wrap; gap: 17px; margin: 16px 0; padding-top: 13px; border-top: 1px solid #f0eee9; color: #5e6572; font-size: 12px; }
+.freelancer-contract-details span { display: inline-flex; align-items: center; gap: 6px; }
+.freelancer-contract-details svg { color: #a87519; }
+.freelancer-contract-accept { display: inline-flex; min-height: 39px; align-items: center; justify-content: center; gap: 8px; padding: 0 14px; border: 1px solid #d99a25; border-radius: 8px; background: #f4ad28; color: #241b0c; font-size: 12px; font-weight: 750; cursor: pointer; }
+.freelancer-contract-accept:disabled { opacity: .65; cursor: wait; }
+.freelancer-contract-active { display: flex; align-items: center; gap: 7px; margin: 0; color: #26713d; font-size: 12px; font-weight: 700; }
+.freelancer-contracts-empty > .spin { margin-bottom: 12px; color: #a87519; }
+.freelancer-contract-review { display: inline-flex; min-height: 38px; align-items: center; gap: 7px; margin-bottom: 11px; padding: 0 12px; border: 1px solid #e5dfd5; border-radius: 8px; background: #fff; color: #5d4a29; font-size: 12px; font-weight: 700; cursor: pointer; }
+.freelancer-contract-review:hover { background: #fff8e9; }
+.freelancer-contract-review-hint { margin: 0; color: #727987; font-size: 11px; }
+.freelancer-contract-modal-overlay { position: fixed; inset: 0; z-index: 1100; display: grid; place-items: center; padding: 20px; background: rgba(24, 25, 28, .58); }
+.freelancer-contract-modal { position: relative; width: min(100%, 620px); max-height: min(88vh, 780px); overflow-y: auto; padding: 28px; border: 1px solid #ebe8e1; border-radius: 16px; background: #fff; box-shadow: 0 24px 70px rgba(28, 22, 13, .24); }
+.freelancer-contract-modal-close { position: absolute; top: 16px; right: 16px; display: grid; width: 36px; height: 36px; place-items: center; border: 0; border-radius: 8px; background: #f7f4ee; color: #51483d; cursor: pointer; }
+.freelancer-contract-modal-kicker { color: #9a6b16; font-size: 10px; font-weight: 800; letter-spacing: 1.2px; }
+.freelancer-contract-modal h2 { margin: 7px 45px 4px 0; color: #222a39; font-size: 22px; }
+.freelancer-contract-modal-id { margin: 0 0 20px; color: #727987; font-size: 11px; }
+.freelancer-contract-modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.freelancer-contract-modal-grid > div { display: flex; min-height: 68px; flex-direction: column; justify-content: center; gap: 5px; padding: 12px; border: 1px solid #f0eee9; border-radius: 9px; }
+.freelancer-contract-modal-grid span { color: #727987; font-size: 10px; }
+.freelancer-contract-modal-grid strong { color: #222a39; font-size: 13px; }
+.freelancer-contract-modal-milestones { margin-top: 18px; }
+.freelancer-contract-modal-description { margin-top: 18px; padding: 14px; border: 1px solid #f0eee9; border-radius: 9px; background: #fdfcf9; }
+.freelancer-contract-modal-description h3 { margin: 0 0 7px; color: #222a39; font-size: 14px; }
+.freelancer-contract-modal-description p { margin: 0; color: #5e6572; font-size: 12px; line-height: 1.65; white-space: pre-wrap; }
+.freelancer-contract-modal-milestones h3 { margin: 0 0 9px; color: #222a39; font-size: 14px; }
+.freelancer-contract-modal-milestone { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-top: 1px solid #f0eee9; color: #424957; font-size: 12px; }
+.freelancer-contract-modal-milestone span { color: #727987; text-align: right; }
+.freelancer-contract-modal-note { margin: 16px 0 0; padding: 11px 12px; border-radius: 8px; background: #fff7e7; color: #72551f; font-size: 11px; line-height: 1.55; }
+.freelancer-contract-modal-accept { margin-top: 18px; }
+.freelancer-contract-modal-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.freelancer-contract-modal-actions .freelancer-contract-accept { margin-top: 0; }
+.freelancer-contract-deny { display: inline-flex; min-height: 39px; align-items: center; justify-content: center; gap: 8px; padding: 0 14px; border: 1px solid #e5bcbc; border-radius: 8px; background: #fff5f5; color: #9b3030; font-size: 12px; font-weight: 750; cursor: pointer; }
+.freelancer-contract-deny:disabled { opacity: .65; cursor: wait; }
+.freelancer-contract-open-workroom { display: inline-flex; min-height: 38px; align-items: center; gap: 7px; margin: 0 0 0 8px; padding: 0 12px; border: 1px solid #d9a13e; border-radius: 8px; background: #f4ad28; color: #30230d; font-size: 11px; font-weight: 750; cursor: pointer; }
+.freelancer-contract-open-workroom:hover { background: #e7a020; }
+.freelancer-contract-open-workroom:focus-visible { outline: 3px solid rgba(217, 155, 36, .3); outline-offset: 2px; }
+
+.freelancer-contracts-empty {
+  display: flex;
+  min-height: 350px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 38px 24px;
+  border: 1px solid #ebe8e1;
+  border-radius: 15px;
+  background: linear-gradient(145deg, #fff, #fdfbf7);
+  text-align: center;
+  box-shadow: 0 4px 16px rgba(38, 34, 26, 0.03);
+}
+
+.freelancer-contracts-empty-icon {
+  display: grid;
+  width: 62px;
+  height: 62px;
+  place-items: center;
+  margin-bottom: 17px;
+  border: 1px solid #f2e3c4;
+  border-radius: 18px;
+  background: #fff1d5;
+  color: #a87519;
+}
+
+.freelancer-contracts-empty-kicker {
+  color: #a87519;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.freelancer-contracts-empty h2 {
+  margin: 9px 0 7px;
+  color: #222a39;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.freelancer-contracts-empty p {
+  max-width: 430px;
+  margin: 0;
+  color: #727987;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.freelancer-contracts-empty button {
+  display: inline-flex;
+  min-height: 43px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 21px;
+  padding: 0 17px;
+  border: 1px solid #d99a25;
+  border-radius: 9px;
+  background: #f4ad28;
+  color: #241b0c;
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(194, 130, 23, 0.16);
+  transition: transform 160ms ease, background 160ms ease, box-shadow 160ms ease;
+}
+
+.freelancer-contracts-empty button:hover {
+  transform: translateY(-1px);
+  background: #e7a020;
+  box-shadow: 0 9px 18px rgba(194, 130, 23, 0.22);
+}
+
+.freelancer-contracts-empty button:focus-visible {
+  outline: 3px solid rgba(217, 155, 36, 0.35);
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .freelancer-contracts-page { padding: 20px 14px; }
+  .freelancer-contracts-empty { min-height: 300px; padding: 30px 18px; }
+  .freelancer-contract-card-heading { align-items: flex-start; flex-wrap: wrap; }
+  .freelancer-contract-status { margin-left: 32px; }
+  .freelancer-contract-modal { padding: 23px 18px; }
+  .freelancer-contract-modal-milestone { flex-direction: column; gap: 5px; }
+  .freelancer-contract-modal-milestone span { text-align: left; }
+}
+
+/* Refined contract workspace */
+.freelancer-contracts-page { max-width: 1120px; margin: 0 auto; color: #202938; }
+.freelancer-contracts-heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 28px; padding: 24px 26px; border: 1px solid #eee8dd; border-radius: 16px; background: radial-gradient(ellipse at 100% 0%, #fff5df 0, transparent 46%), #fff; box-shadow: 0 8px 28px rgba(45, 39, 28, .045); }
+.freelancer-contracts-heading > div > span { display: inline-block; padding: 6px 9px; border: 1px solid #f0dfbc; border-radius: 999px; background: #fff9ed; color: #8d631c; font-size: 9px; letter-spacing: 1.3px; }
+.freelancer-contracts-heading h1 { margin: 10px 0 5px; font-size: clamp(26px, 3vw, 34px); letter-spacing: -1px; }
+.freelancer-contracts-heading p { font-size: 13px; }
+.freelancer-contracts-refresh { flex: 0 0 auto; width: 44px; height: 44px; transition: background .16s ease, transform .16s ease; }
+.freelancer-contracts-refresh:hover { transform: translateY(-1px); background: #fff8e9; }
+.freelancer-contracts-error { padding: 12px 14px; border: 1px solid #f0cece; border-radius: 10px; background: #fff7f7; }
+.freelancer-contracts-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 16px; }
+.freelancer-contract-card { padding: 21px; border-color: #e9e7e2; border-radius: 15px; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+.freelancer-contract-card:hover { transform: translateY(-2px); border-color: #e4d6b9; box-shadow: 0 12px 30px rgba(38, 34, 26, .075); }
+.freelancer-contract-card-heading { min-width: 0; }
+.freelancer-contract-card-heading > div { min-width: 0; }
+.freelancer-contract-card-heading h2 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.freelancer-contract-status { padding: 6px 10px; border: 1px solid #f1ddb3; background: #fff8e9; color: #795714; }
+.freelancer-contract-status.active { border-color: #cce8d3; background: #effaf2; color: #26713d; }
+.freelancer-contract-status.cancelled { border-color: #eed0d0; background: #fff4f4; color: #9b4242; }
+.freelancer-contract-status.completed { border-color: #d8e1ef; background: #f2f6fc; color: #426287; }
+.freelancer-contract-details { gap: 20px; margin: 17px 0 14px; padding-top: 15px; color: #626b79; }
+.freelancer-contract-details strong { color: #293244; font-weight: 750; }
+.freelancer-contract-review { min-height: 40px; margin-bottom: 0; border-color: #e8e3d9; transition: border .16s ease, background .16s ease, color .16s ease; }
+.freelancer-contract-review:hover { border-color: #ddc68f; background: #fff8e9; color: #725014; }
+.freelancer-contract-active, .freelancer-contract-review-hint { margin-top: 13px; }
+.freelancer-contract-review-hint { font-size: 11px; }
+.freelancer-contract-modal-overlay { padding: 18px; background: rgba(22, 28, 39, .62); backdrop-filter: blur(4px); }
+.freelancer-contract-modal { width: min(100%, 680px); padding: 30px; border-color: rgba(255,255,255,.75); border-radius: 18px; box-shadow: 0 28px 90px rgba(15, 20, 30, .3); }
+.freelancer-contract-modal-close { transition: background .15s ease, color .15s ease; }
+.freelancer-contract-modal-close:hover { background: #eee9df; color: #242b38; }
+.freelancer-contract-modal-kicker { display: inline-flex; align-items: center; gap: 7px; padding: 6px 9px; border: 1px solid #eee0c3; border-radius: 999px; background: #fffaf0; }
+.freelancer-contract-modal h2 { margin-top: 12px; font-size: clamp(21px, 3vw, 27px); letter-spacing: -.55px; }
+.freelancer-contract-modal-id { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 20px; }
+.freelancer-contract-modal-grid { gap: 11px; }
+.freelancer-contract-modal-grid > div { min-height: 74px; padding: 14px; border-color: #ece9e2; background: #fdfcf9; }
+.freelancer-contract-modal-grid span { font-size: 10px; letter-spacing: .1px; }
+.freelancer-contract-modal-grid strong { font-size: 13px; }
+.freelancer-contract-modal-milestones { padding: 16px; border: 1px solid #ece9e2; border-radius: 11px; background: #fdfcf9; }
+.freelancer-contract-modal-description { padding: 16px; border-color: #ece9e2; background: #fdfcf9; }
+.freelancer-contract-modal-milestone { align-items: center; }
+.freelancer-contract-modal-milestone strong { color: #303a4b; }
+.freelancer-contract-modal-milestone span { display: inline-flex; align-items: center; gap: 5px; }
+.freelancer-contract-modal-actions { position: sticky; bottom: -30px; margin: 22px -30px -30px; padding: 17px 30px; border-top: 1px solid #ece9e2; background: rgba(255,255,255,.96); }
+.freelancer-contract-modal-actions button { min-height: 43px; }
+.freelancer-contract-accept { border-color: #d69a2c; background: #f2ad32; box-shadow: 0 3px 8px rgba(160, 110, 24, .13); transition: transform .15s ease, background .15s ease; }
+.freelancer-contract-accept:hover:not(:disabled) { transform: translateY(-1px); background: #e8a127; }
+.freelancer-contract-deny { transition: background .15s ease, border-color .15s ease; }
+.freelancer-contract-deny:hover:not(:disabled) { border-color: #dca9a9; background: #ffeded; }
+.freelancer-contracts-empty { border-color: #ece8df; border-radius: 16px; }
+.freelancer-contracts-empty-icon { border-radius: 20px; }
+@media (max-width: 600px) {
+  .freelancer-contracts-heading { align-items: flex-start; padding: 20px; }
+  .freelancer-contracts-heading h1 { font-size: 27px; }
+  .freelancer-contract-card { padding: 17px; }
+  .freelancer-contract-modal { padding: 24px 18px; }
+  .freelancer-contract-modal-actions { bottom: -24px; margin: 20px -18px -24px; padding: 14px 18px; }
+  .freelancer-contract-modal-actions button { flex: 1 1 145px; }
+}

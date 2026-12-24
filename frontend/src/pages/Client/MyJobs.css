@@ -1,0 +1,1254 @@
+
+/* =========================================================
+   ETHIOLANCE - MY JOBS PAGE
+   Professional Dashboard Styling
+   Existing Color Palette Preserved
+========================================================= */
+
+/* =========================
+   GLOBAL PAGE
+========================= */
+
+.ethio-my-jobs {
+  width: 100%;
+  min-height: 100%;
+  padding: 28px 30px 40px;
+  box-sizing: border-box;
+  font-family: inherit;
+  animation: ethioJobsFadeIn 0.35s ease;
+}
+
+.ethio-my-jobs *,
+.ethio-job-modal-overlay * {
+  box-sizing: border-box;
+}
+
+@keyframes ethioJobsFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================
+   PAGE HEADING
+========================= */
+
+.ethio-my-jobs-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.ethio-my-jobs-heading h1 {
+  margin: 0;
+  font-size: 27px;
+  font-weight: 750;
+  letter-spacing: -0.7px;
+  line-height: 1.3;
+}
+
+.ethio-my-jobs-heading p {
+  margin: 7px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+  opacity: 0.7;
+}
+
+.ethio-my-jobs-add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 45px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    opacity 0.2s ease;
+  white-space: nowrap;
+}
+
+.ethio-my-jobs-add:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+}
+
+.ethio-my-jobs-add:active {
+  transform: translateY(0);
+}
+
+/* =========================
+   STATISTICS
+========================= */
+
+.ethio-my-jobs-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 34px;
+}
+
+.ethio-my-jobs-stat {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 105px;
+  padding: 20px 22px;
+  border: 1px solid rgba(128, 128, 128, 0.16);
+  border-radius: 13px;
+  background: var(--card-bg, #ffffff);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.035);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.ethio-my-jobs-stat:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.07);
+}
+
+.ethio-my-jobs-stat > svg {
+  flex-shrink: 0;
+  width: 45px;
+  height: 45px;
+  padding: 11px;
+  border-radius: 11px;
+  background: rgba(244, 173, 40, 0.12);
+}
+
+.ethio-my-jobs-stat div {
+  min-width: 0;
+}
+
+.ethio-my-jobs-stat span {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 12px;
+  font-weight: 550;
+  opacity: 0.68;
+}
+
+.ethio-my-jobs-stat h3 {
+  margin: 0;
+  font-size: 25px;
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+}
+
+/* =========================
+   LIST HEADER
+========================= */
+
+.ethio-my-jobs-list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.ethio-my-jobs-list-header h2 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 720;
+  letter-spacing: -0.3px;
+}
+
+.ethio-my-jobs-list-header p {
+  margin: 5px 0 0;
+  font-size: 12px;
+  opacity: 0.65;
+}
+
+.ethio-my-jobs-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ethio-my-jobs-controls select {
+  min-width: 145px;
+  height: 40px;
+  padding: 0 35px 0 12px;
+  border: 1px solid rgba(128, 128, 128, 0.25);
+  border-radius: 8px;
+  outline: none;
+  background: var(--card-bg, #ffffff);
+  color: inherit;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.ethio-my-jobs-controls select:focus {
+  border-color: var(--gold, #f4ad28);
+}
+
+.ethio-my-jobs-controls button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(128, 128, 128, 0.25);
+  border-radius: 8px;
+  background: var(--card-bg, #ffffff);
+  color: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ethio-my-jobs-controls button:hover {
+  border-color: var(--gold, #f4ad28);
+  color: var(--gold-dark, #d99a25);
+}
+
+.ethio-my-jobs-controls button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* =========================
+   JOB LIST
+========================= */
+
+.ethio-my-jobs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.ethio-my-job-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+  min-width: 0;
+  padding: 22px 23px;
+  border: 1px solid rgba(128, 128, 128, 0.16);
+  border-radius: 13px;
+  background: var(--card-bg, #ffffff);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.025);
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.ethio-my-job-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(217, 154, 37, 0.4);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.055);
+}
+
+/* =========================
+   JOB MAIN INFORMATION
+========================= */
+
+.ethio-my-job-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  min-width: 0;
+}
+
+.ethio-my-job-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 47px;
+  height: 47px;
+  border-radius: 11px;
+  background: rgba(244, 173, 40, 0.13);
+}
+
+.ethio-my-job-info {
+  min-width: 0;
+}
+
+.ethio-my-job-info h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 720;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.ethio-my-job-description {
+  display: block;
+  max-width: 620px;
+  margin-bottom: 12px;
+  font-size: 12px;
+  line-height: 1.65;
+  opacity: 0.7;
+  overflow-wrap: anywhere;
+}
+
+.ethio-my-job-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 13px;
+}
+
+.ethio-my-job-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  opacity: 0.68;
+}
+
+.ethio-my-job-meta svg {
+  flex-shrink: 0;
+}
+
+/* =========================
+   JOB BUDGET AND STATUS
+========================= */
+
+.ethio-my-job-details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 11px;
+  min-width: 125px;
+}
+
+.ethio-my-job-details > strong {
+  font-size: 13px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.ethio-job-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  min-height: 25px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  background: rgba(128, 128, 128, 0.12);
+  color: inherit;
+}
+
+.ethio-job-status.open {
+  background: rgba(34, 160, 100, 0.12);
+  color: #21966a;
+}
+
+.ethio-job-status.in_progress {
+  background: rgba(59, 130, 246, 0.12);
+  color: #3979cf;
+}
+
+.ethio-job-status.completed {
+  background: rgba(34, 160, 100, 0.12);
+  color: #21966a;
+}
+
+.ethio-job-status.cancelled {
+  background: rgba(220, 70, 70, 0.12);
+  color: #d34b4b;
+}
+
+/* =========================
+   JOB ACTION BUTTONS
+========================= */
+
+.ethio-my-job-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ethio-my-job-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid rgba(128, 128, 128, 0.22);
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 650;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.ethio-my-job-actions button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.ethio-job-view-btn:hover:not(:disabled) {
+  border-color: var(--gold, #f4ad28);
+  background: rgba(244, 173, 40, 0.08);
+}
+
+.ethio-job-edit-btn {
+  border-color: var(--gold, #f4ad28) !important;
+  background: var(--gold, #f4ad28) !important;
+  color: #171717 !important;
+}
+
+.ethio-job-edit-btn:hover:not(:disabled) {
+  background: var(--gold-dark, #d99a25) !important;
+  border-color: var(--gold-dark, #d99a25) !important;
+}
+
+.ethio-my-job-actions button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* =========================
+   EMPTY / LOADING STATES
+========================= */
+
+.ethio-my-jobs-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 270px;
+  padding: 35px 20px;
+  border: 1px dashed rgba(128, 128, 128, 0.3);
+  border-radius: 13px;
+  background: var(--card-bg, #ffffff);
+  text-align: center;
+}
+
+.ethio-my-jobs-empty > svg {
+  margin-bottom: 15px;
+  opacity: 0.55;
+}
+
+.ethio-my-jobs-empty h3 {
+  margin: 0 0 7px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.ethio-my-jobs-empty p {
+  max-width: 400px;
+  margin: 0 0 17px;
+  font-size: 12px;
+  line-height: 1.6;
+  opacity: 0.65;
+}
+
+.ethio-my-jobs-empty button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 39px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 8px;
+  background: var(--gold, #f4ad28);
+  color: #171717;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ethio-my-jobs-empty button:hover {
+  background: var(--gold-dark, #d99a25);
+  transform: translateY(-2px);
+}
+
+/* =========================
+   MODAL OVERLAY
+========================= */
+
+.ethio-job-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+  background: rgba(0, 0, 0, 0.58);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  animation: ethioModalOverlayIn 0.2s ease;
+}
+
+@keyframes ethioModalOverlayIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* =========================
+   MODAL CONTAINER
+========================= */
+
+.ethio-job-modal {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 760px);
+  max-height: min(90vh, 900px);
+  overflow: hidden;
+  border: 1px solid rgba(128, 128, 128, 0.15);
+  border-radius: 16px;
+  background: var(--card-bg, #ffffff);
+  color: inherit;
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.22);
+  animation: ethioModalIn 0.25s ease;
+}
+
+@keyframes ethioModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =========================
+   MODAL HEADER
+========================= */
+
+.ethio-job-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 22px 26px;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.16);
+  flex-shrink: 0;
+}
+
+.ethio-job-modal-eyebrow {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 1.3px;
+  opacity: 0.6;
+}
+
+.ethio-job-modal-header h2 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 750;
+  letter-spacing: -0.4px;
+}
+
+.ethio-job-modal-close {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 37px;
+  height: 37px;
+  border: 1px solid rgba(128, 128, 128, 0.2);
+  border-radius: 9px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ethio-job-modal-close:hover:not(:disabled) {
+  border-color: var(--gold, #f4ad28);
+  background: rgba(244, 173, 40, 0.1);
+  transform: rotate(90deg);
+}
+
+.ethio-job-modal-close:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* =========================
+   MODAL BODY
+========================= */
+
+.ethio-job-modal-body {
+  padding: 25px 27px 28px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.ethio-job-modal-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.ethio-job-modal-body::-webkit-scrollbar-thumb {
+  border-radius: 10px;
+  background: rgba(128, 128, 128, 0.3);
+}
+
+.ethio-job-modal-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 220px;
+  gap: 13px;
+}
+
+.ethio-job-modal-loading p {
+  margin: 0;
+  font-size: 13px;
+  opacity: 0.65;
+}
+
+/* =========================
+   MODAL FEEDBACK
+========================= */
+
+.ethio-job-modal-error,
+.ethio-job-modal-success {
+  margin-bottom: 19px;
+  padding: 12px 15px;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.ethio-job-modal-error {
+  border: 1px solid rgba(220, 70, 70, 0.2);
+  background: rgba(220, 70, 70, 0.08);
+  color: #d34b4b;
+}
+
+.ethio-job-modal-success {
+  border: 1px solid rgba(34, 160, 100, 0.2);
+  background: rgba(34, 160, 100, 0.08);
+  color: #21966a;
+}
+
+/* =========================
+   EDIT FORM
+========================= */
+
+.ethio-job-edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+}
+
+.ethio-job-edit-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ethio-job-edit-field > label {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ethio-job-edit-field input:not([type="checkbox"]),
+.ethio-job-edit-field select,
+.ethio-job-edit-field textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 43px;
+  padding: 11px 13px;
+  border: 1px solid rgba(128, 128, 128, 0.25);
+  border-radius: 8px;
+  outline: none;
+  background: var(--input-bg, var(--card-bg, #ffffff));
+  color: inherit;
+  font-family: inherit;
+  font-size: 12px;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.ethio-job-edit-field textarea {
+  min-height: 100px;
+  resize: vertical;
+  line-height: 1.65;
+}
+
+.ethio-job-edit-field input::placeholder,
+.ethio-job-edit-field textarea::placeholder {
+  color: inherit;
+  opacity: 0.4;
+}
+
+.ethio-job-edit-field input:focus,
+.ethio-job-edit-field select:focus,
+.ethio-job-edit-field textarea:focus {
+  border-color: var(--gold, #f4ad28);
+  box-shadow: 0 0 0 3px rgba(244, 173, 40, 0.12);
+}
+
+.ethio-job-edit-field input:disabled,
+.ethio-job-edit-field select:disabled,
+.ethio-job-edit-field textarea:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.ethio-job-edit-field small {
+  font-size: 11px;
+  line-height: 1.5;
+  opacity: 0.6;
+}
+
+.ethio-job-edit-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* =========================
+   REMOTE CHECKBOX
+========================= */
+
+.ethio-job-remote-option {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  padding: 12px 14px;
+  border: 1px solid rgba(128, 128, 128, 0.2);
+  border-radius: 9px;
+  background: rgba(128, 128, 128, 0.045);
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.ethio-job-remote-option:hover {
+  border-color: var(--gold, #f4ad28);
+}
+
+.ethio-job-remote-option input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  accent-color: var(--gold, #f4ad28);
+  cursor: pointer;
+}
+
+.ethio-job-remote-option svg {
+  flex-shrink: 0;
+}
+
+.ethio-job-remote-option input:disabled {
+  cursor: not-allowed;
+}
+
+/* =========================
+   FORM BUTTONS
+========================= */
+
+.ethio-job-edit-actions,
+.ethio-job-details-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 9px;
+  padding-top: 19px;
+  border-top: 1px solid rgba(128, 128, 128, 0.15);
+}
+
+.ethio-job-edit-actions button,
+.ethio-job-details-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 41px;
+  padding: 0 17px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ethio-job-cancel-btn,
+.ethio-job-close-btn {
+  border: 1px solid rgba(128, 128, 128, 0.25);
+  background: transparent;
+  color: inherit;
+}
+
+.ethio-job-cancel-btn:hover:not(:disabled),
+.ethio-job-close-btn:hover:not(:disabled) {
+  background: rgba(128, 128, 128, 0.1);
+}
+
+.ethio-job-save-btn {
+  border: 1px solid var(--gold, #f4ad28);
+  background: var(--gold, #f4ad28);
+  color: #171717;
+}
+
+.ethio-job-save-btn:hover:not(:disabled) {
+  border-color: var(--gold-dark, #d99a25);
+  background: var(--gold-dark, #d99a25);
+  transform: translateY(-1px);
+}
+
+.ethio-job-edit-actions button:disabled,
+.ethio-job-details-actions button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* =========================
+   JOB DETAILS VIEW
+========================= */
+
+.ethio-job-details-view {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.ethio-job-details-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.ethio-job-details-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: rgba(244, 173, 40, 0.13);
+}
+
+.ethio-job-details-title h3 {
+  margin: 0 0 9px;
+  font-size: 18px;
+  font-weight: 750;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+/* =========================
+   DETAILS GRID
+========================= */
+
+.ethio-job-details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.ethio-job-detail-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid rgba(128, 128, 128, 0.14);
+  border-radius: 10px;
+  background: rgba(128, 128, 128, 0.035);
+}
+
+.ethio-job-detail-item > svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  opacity: 0.7;
+}
+
+.ethio-job-detail-item div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.ethio-job-detail-item span {
+  font-size: 10px;
+  opacity: 0.65;
+}
+
+.ethio-job-detail-item strong {
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* =========================
+   DETAILS SECTIONS
+========================= */
+
+.ethio-job-details-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ethio-job-details-section h4 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.ethio-job-full-description {
+  margin: 0;
+  padding: 15px;
+  border: 1px solid rgba(128, 128, 128, 0.13);
+  border-radius: 9px;
+  font-size: 12px;
+  line-height: 1.85;
+  opacity: 0.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* =========================
+   SKILLS
+========================= */
+
+.ethio-job-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ethio-job-skills span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 29px;
+  padding: 5px 11px;
+  border: 1px solid rgba(217, 154, 37, 0.25);
+  border-radius: 6px;
+  background: rgba(244, 173, 40, 0.1);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* =========================
+   ATTACHMENTS
+========================= */
+
+.ethio-job-attachments {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.ethio-job-attachments a {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  padding: 9px 12px;
+  border: 1px solid rgba(128, 128, 128, 0.18);
+  border-radius: 7px;
+  color: var(--gold-dark, #d99a25);
+  font-size: 11px;
+  font-weight: 600;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: all 0.2s ease;
+}
+
+.ethio-job-attachments a:hover {
+  border-color: var(--gold, #f4ad28);
+  background: rgba(244, 173, 40, 0.08);
+}
+
+/* =========================
+   LOADING ANIMATION
+========================= */
+
+.spin,
+.ethio-refresh-spin {
+  animation: ethioSpin 1s linear infinite;
+}
+
+@keyframes ethioSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================
+   RESPONSIVE - TABLETS
+========================= */
+
+@media (max-width: 1050px) {
+  .ethio-my-jobs {
+    padding: 24px 22px 35px;
+  }
+
+  .ethio-my-job-card {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 17px;
+  }
+
+  .ethio-my-job-details {
+    align-items: flex-end;
+  }
+
+  .ethio-my-job-actions {
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+    padding-top: 13px;
+    border-top: 1px solid rgba(128, 128, 128, 0.12);
+  }
+}
+
+/* =========================
+   RESPONSIVE - MOBILE
+========================= */
+
+@media (max-width: 700px) {
+  .ethio-my-jobs {
+    padding: 19px 15px 30px;
+  }
+
+  .ethio-my-jobs-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 22px;
+  }
+
+  .ethio-my-jobs-heading h1 {
+    font-size: 23px;
+  }
+
+  .ethio-my-jobs-add {
+    width: 100%;
+  }
+
+  .ethio-my-jobs-stats {
+    grid-template-columns: 1fr;
+    gap: 11px;
+    margin-bottom: 27px;
+  }
+
+  .ethio-my-jobs-stat {
+    min-height: 80px;
+    padding: 14px 17px;
+  }
+
+  .ethio-my-jobs-stat > svg {
+    width: 40px;
+    height: 40px;
+  }
+
+  .ethio-my-jobs-stat h3 {
+    font-size: 22px;
+  }
+
+  .ethio-my-jobs-list-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 13px;
+  }
+
+  .ethio-my-jobs-controls {
+    width: 100%;
+  }
+
+  .ethio-my-jobs-controls select {
+    flex: 1;
+  }
+
+  .ethio-my-job-card {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    padding: 17px;
+  }
+
+  .ethio-my-job-main {
+    gap: 12px;
+  }
+
+  .ethio-my-job-info h3 {
+    font-size: 14px;
+  }
+
+  .ethio-my-job-details {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding-top: 13px;
+    border-top: 1px solid rgba(128, 128, 128, 0.12);
+  }
+
+  .ethio-my-job-actions {
+    grid-column: auto;
+    width: 100%;
+    padding-top: 0;
+    border-top: none;
+  }
+
+  .ethio-my-job-actions button {
+    flex: 1;
+  }
+
+  .ethio-job-modal-overlay {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .ethio-job-modal {
+    width: 100%;
+    max-height: 93vh;
+    border-radius: 17px 17px 0 0;
+  }
+
+  .ethio-job-modal-header {
+    padding: 18px 19px;
+  }
+
+  .ethio-job-modal-header h2 {
+    font-size: 19px;
+  }
+
+  .ethio-job-modal-body {
+    padding: 20px 18px 25px;
+  }
+
+  .ethio-job-details-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .ethio-job-edit-grid {
+    grid-template-columns: 1fr;
+    gap: 19px;
+  }
+}
+
+/* =========================
+   RESPONSIVE - SMALL MOBILE
+========================= */
+
+@media (max-width: 420px) {
+  .ethio-my-jobs {
+    padding-right: 11px;
+    padding-left: 11px;
+  }
+
+  .ethio-my-job-meta {
+    gap: 9px;
+  }
+
+  .ethio-my-job-meta span {
+    font-size: 10px;
+  }
+
+  .ethio-my-job-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .ethio-job-edit-actions,
+  .ethio-job-details-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .ethio-job-edit-actions button,
+  .ethio-job-details-actions button {
+    width: 100%;
+  }
+}
+
+/* =========================
+   DARK MODE COMPATIBILITY
+   Uses existing theme variables
+========================= */
+
+[data-theme="dark"] .ethio-my-jobs-stat,
+[data-theme="dark"] .ethio-my-job-card,
+[data-theme="dark"] .ethio-job-modal,
+[data-theme="dark"] .ethio-my-jobs-empty {
+  background: var(--card-bg, #1c1c1c);
+}
+
+[data-theme="dark"] .ethio-job-edit-field input:not([type="checkbox"]),
+[data-theme="dark"] .ethio-job-edit-field select,
+[data-theme="dark"] .ethio-job-edit-field textarea,
+[data-theme="dark"] .ethio-my-jobs-controls select,
+[data-theme="dark"] .ethio-my-jobs-controls button {
+  background: var(--input-bg, #242424);
+  color: inherit;
+}
+
+[data-theme="dark"] .ethio-job-detail-item {
+  background: rgba(255, 255, 255, 0.025);
+}
+
+/* =========================
+   ACCESSIBILITY
+========================= */
+
+.ethio-my-jobs button:focus-visible,
+.ethio-job-modal button:focus-visible,
+.ethio-job-modal input:focus-visible,
+.ethio-job-modal select:focus-visible,
+.ethio-job-modal textarea:focus-visible {
+  outline: 2px solid var(--gold, #f4ad28);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ethio-my-jobs *,
+  .ethio-job-modal-overlay *,
+  .ethio-job-modal-overlay {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

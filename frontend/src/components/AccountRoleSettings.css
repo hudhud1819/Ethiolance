@@ -1,0 +1,72 @@
+.account-role-settings {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 24px;
+  padding: 20px;
+  border: 1px solid #eee5d8;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #fffdf9, #fff8eb);
+}
+
+.account-role-settings-copy {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.account-role-settings-icon {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 13px;
+  background: #fff0cf;
+  color: #805000;
+}
+
+.account-role-settings h2 {
+  margin: 0 0 5px;
+  color: #25211b;
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.account-role-settings p {
+  margin: 0;
+  color: #746d63;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.account-role-settings-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 42px;
+  flex: 0 0 auto;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 10px;
+  background: #805000;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.account-role-settings-action:hover:not(:disabled) { background: #684000; }
+.account-role-settings-action:disabled { cursor: wait; opacity: .7; }
+.account-role-settings-error { flex-basis: 100%; color: #b42318 !important; }
+.account-role-menu-error { margin: 0 14px 10px; padding: 0 2px; color: #b42318; font-size: 12px; line-height: 1.4; }
+.account-role-settings-action:disabled,
+.ethio-client-profile-dropdown button:disabled,
+.freelancer-profile-dropdown > button:disabled { cursor: wait; opacity: .65; }
+
+@media (max-width: 680px) {
+  .account-role-settings { align-items: stretch; flex-direction: column; }
+  .account-role-settings-action { width: 100%; }
+}

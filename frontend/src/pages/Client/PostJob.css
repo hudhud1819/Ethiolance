@@ -1,0 +1,359 @@
+
+/* =========================================
+   ETHIOLANCE - POST JOB PAGE
+   Premium Ivory, Black & Gold Theme
+========================================= */
+
+.ethio-client-page {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 30px 32px 50px;
+  color: #252525;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+/* Page heading */
+.ethio-client-page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.ethio-client-page-heading h1 {
+  margin: 0 0 8px;
+  color: #24211d;
+  font-size: 28px;
+  font-weight: 750;
+  letter-spacing: -0.7px;
+}
+
+.ethio-client-page-heading p {
+  margin: 0;
+  color: #81796f;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Main form container */
+.ethio-client-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  width: 100%;
+  padding: 32px;
+  background: #ffffff;
+  border: 1px solid #eee8df;
+  border-radius: 18px;
+  box-shadow: 0 5px 24px rgba(45, 35, 20, 0.045);
+  box-sizing: border-box;
+}
+
+/* Form fields */
+.ethio-client-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.ethio-client-form-group > label {
+  color: #302b25;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.ethio-client-form-group input:not([type="checkbox"]),
+.ethio-client-form-group select,
+.ethio-client-form-group textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 13px 15px;
+  color: #302b25;
+  background: #fffdfa;
+  border: 1px solid #e8e1d7;
+  border-radius: 9px;
+  outline: none;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.5;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease,
+    background 0.2s ease;
+  box-sizing: border-box;
+}
+
+.ethio-client-form-group input:not([type="checkbox"]),
+.ethio-client-form-group select {
+  min-height: 47px;
+}
+
+.ethio-client-form-group textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.ethio-client-form-group input::placeholder,
+.ethio-client-form-group textarea::placeholder {
+  color: #aaa196;
+  opacity: 1;
+}
+
+.ethio-client-form-group input:focus,
+.ethio-client-form-group select:focus,
+.ethio-client-form-group textarea:focus {
+  background: #ffffff;
+  border-color: #e5a52a;
+  box-shadow: 0 0 0 3px rgba(244, 173, 40, 0.13);
+}
+
+.ethio-client-form-group input:disabled,
+.ethio-client-form-group select:disabled,
+.ethio-client-form-group textarea:disabled {
+  cursor: not-allowed;
+  background: #f6f4f0;
+  opacity: 0.7;
+}
+
+/* Small helper text */
+.ethio-client-form-group small {
+  color: #8c8379;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* Description and other full-width fields */
+.ethio-client-form-group:has(#description),
+.ethio-client-form-group:has(#requiredSkills),
+.ethio-client-form-group:has(#attachments),
+.ethio-client-form-group:has(.ethio-client-checkbox),
+.ethio-client-form-group:has(.ethio-client-status) {
+  grid-column: 1 / -1;
+}
+
+/* Hourly rate fields */
+.ethio-client-rate-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ethio-client-rate-fields input {
+  width: 100%;
+}
+
+/* Remote job checkbox */
+.ethio-client-checkbox {
+  display: flex;
+  flex-direction: row !important;
+  align-items: center;
+  gap: 11px !important;
+  width: fit-content;
+  padding: 13px 15px;
+  color: #51483d !important;
+  background: #fffaf2;
+  border: 1px solid #f0e3cf;
+  border-radius: 9px;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.ethio-client-checkbox:hover {
+  background: #fff5e5;
+  border-color: #e7bd72;
+}
+
+.ethio-client-checkbox input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: #d99a25;
+  cursor: pointer;
+}
+
+/* Job status */
+.ethio-client-status {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 13px 15px;
+  background: #fffaf2;
+  border: 1px solid #f0e3cf;
+  border-radius: 9px;
+}
+
+.ethio-client-status span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 11px;
+  color: #805000;
+  background: #fff0cf;
+  border: 1px solid #f3d99e;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 0.5px;
+}
+
+.ethio-client-status span::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: #d99a25;
+  border-radius: 50%;
+}
+
+.ethio-client-status small {
+  color: #81796f;
+}
+
+/* Error and success messages */
+.ethio-client-form-error,
+.ethio-client-form-success {
+  grid-column: 1 / -1;
+  padding: 13px 16px;
+  border-radius: 9px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.ethio-client-form-error {
+  color: #a52e2e;
+  background: #fff2f1;
+  border: 1px solid #f2d0cd;
+}
+
+.ethio-client-form-success {
+  color: #286b48;
+  background: #effaf3;
+  border: 1px solid #ccebd7;
+}
+
+/* Submit button */
+.ethio-client-primary-button {
+  grid-column: 1 / -1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 51px;
+  margin-top: 5px;
+  padding: 13px 22px;
+  color: #241a0c;
+  background: #f4ad28;
+  border: 1px solid #e7a01e;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.ethio-client-primary-button:hover:not(:disabled) {
+  background: #e9a01c;
+  box-shadow: 0 5px 14px rgba(217, 154, 37, 0.2);
+  transform: translateY(-1px);
+}
+
+.ethio-client-primary-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.ethio-client-primary-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+/* Loading animation */
+.spin {
+  animation: ethio-spin 1s linear infinite;
+}
+
+@keyframes ethio-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 900px) {
+  .ethio-client-page {
+    padding: 25px 20px 40px;
+  }
+
+  .ethio-client-form {
+    padding: 25px;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 650px) {
+  .ethio-client-page {
+    padding: 20px 14px 35px;
+  }
+
+  .ethio-client-page-heading {
+    margin-bottom: 22px;
+  }
+
+  .ethio-client-page-heading h1 {
+    font-size: 23px;
+  }
+
+  .ethio-client-page-heading p {
+    font-size: 12px;
+  }
+
+  .ethio-client-form {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 20px 16px;
+    border-radius: 14px;
+  }
+
+  .ethio-client-form-group:has(#description),
+  .ethio-client-form-group:has(#requiredSkills),
+  .ethio-client-form-group:has(#attachments),
+  .ethio-client-form-group:has(.ethio-client-checkbox),
+  .ethio-client-form-group:has(.ethio-client-status) {
+    grid-column: auto;
+  }
+
+  .ethio-client-form-error,
+  .ethio-client-form-success,
+  .ethio-client-primary-button {
+    grid-column: auto;
+  }
+
+  .ethio-client-rate-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .ethio-client-status {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 380px) {
+  .ethio-client-form {
+    padding: 17px 12px;
+  }
+
+  .ethio-client-form-group input:not([type="checkbox"]),
+  .ethio-client-form-group select,
+  .ethio-client-form-group textarea {
+    font-size: 12px;
+  }
+}

@@ -1,0 +1,405 @@
+
+.ethio-proposals {
+  width: 100%;
+  color: #252525;
+}
+
+.ethio-proposals-heading {
+  margin-bottom: 28px;
+}
+
+.ethio-proposals-heading h1 {
+  font-size: 27px;
+  color: #151515;
+  margin: 0 0 8px;
+}
+
+.ethio-proposals-heading p {
+  color: #77717a;
+  font-size: 14px;
+  margin: 0;
+}
+
+/* Statistics */
+
+.ethio-proposals-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+.ethio-proposal-stat {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px;
+  background: white;
+  border: 1px solid #eee7dc;
+  border-radius: 12px;
+}
+
+.ethio-proposal-stat svg {
+  color: #d99a25;
+}
+
+.ethio-proposal-stat span {
+  font-size: 12px;
+  color: #77717a;
+}
+
+.ethio-proposal-stat h3 {
+  font-size: 23px;
+  margin: 5px 0 0;
+  color: #151515;
+}
+
+/* List heading */
+
+.ethio-proposals-list-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 18px;
+}
+
+.ethio-proposals-list-heading h2 {
+  font-size: 19px;
+  margin: 0;
+}
+
+.ethio-proposals-filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1px solid #e5dfd5;
+  border-radius: 8px;
+  background: white;
+  color: #77717a;
+}
+
+.ethio-proposals-filter select {
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #252525;
+  cursor: pointer;
+}
+
+/* Proposal cards */
+
+.ethio-proposals-list {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.ethio-proposal-card {
+  padding: 23px;
+  background: white;
+  border: 1px solid #eee7dc;
+  border-radius: 12px;
+  transition: box-shadow 0.2s;
+}
+
+.ethio-proposal-card:hover {
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.045);
+}
+
+.ethio-proposal-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.ethio-proposal-freelancer {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.ethio-proposal-avatar {
+  width: 45px;
+  height: 45px;
+  display: grid;
+  place-items: center;
+  background: #fff0cc;
+  color: #805000;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 19px;
+}
+.ethio-proposal-avatar img { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
+
+.ethio-proposal-freelancer h3 {
+  margin: 0 0 5px;
+  color: #151515;
+  font-size: 15px;
+}
+
+.ethio-proposal-freelancer span {
+  color: #77717a;
+  font-size: 12px;
+}
+
+.ethio-proposal-status {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ethio-proposal-status.pending {
+  background: #fff3d8;
+  color: #946200;
+}
+
+.ethio-proposal-status.accepted {
+  background: #eaf8ee;
+  color: #24743b;
+}
+
+.ethio-proposal-status.rejected {
+  background: #fff0f0;
+  color: #c62828;
+}
+
+/* Job information */
+
+.ethio-proposal-job {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 22px;
+  color: #805000;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ethio-proposal-details {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin: 22px 0;
+  padding: 18px 0;
+  border-top: 1px solid #f0ebe3;
+  border-bottom: 1px solid #f0ebe3;
+}
+
+.ethio-proposal-details div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.ethio-proposal-details span {
+  color: #77717a;
+  font-size: 12px;
+}
+
+.ethio-proposal-details strong {
+  font-size: 14px;
+  color: #151515;
+}
+
+/* Actions */
+
+.ethio-proposal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ethio-proposal-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 14px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ethio-proposal-view {
+  background: white;
+  color: #252525;
+  border: 1px solid #ded7cb;
+}
+
+.ethio-proposal-accept {
+  background: #f4ad28;
+  color: #151515;
+  border: 1px solid #f4ad28;
+}
+
+.ethio-proposal-reject {
+  background: white;
+  color: #c62828;
+  border: 1px solid #efcaca;
+}
+
+/* Empty state */
+
+.ethio-proposals-empty {
+  padding: 55px 20px;
+  text-align: center;
+  background: white;
+  border: 1px solid #eee7dc;
+  border-radius: 12px;
+}
+
+.ethio-proposals-empty svg {
+  color: #d99a25;
+}
+
+.ethio-proposals-empty p {
+  color: #77717a;
+}
+
+.ethio-proposals-empty button {
+  margin-top: 12px;
+  padding: 11px 20px;
+  border: none;
+  border-radius: 7px;
+  background: #f4ad28;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Modal */
+
+.ethio-proposal-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.ethio-proposal-modal {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  padding: 30px;
+  background: #fffaf6;
+  border-radius: 14px;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+}
+
+.ethio-proposal-modal h2 {
+  margin: 0 0 20px;
+  color: #151515;
+}
+
+.ethio-proposal-modal h3 {
+  color: #805000;
+}
+
+.ethio-proposal-modal p {
+  line-height: 1.6;
+  color: #555;
+}
+
+.ethio-proposal-modal-close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  border: none;
+  background: transparent;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.ethio-proposal-cover-letter {
+  padding: 15px;
+  margin-top: 18px;
+  background: white;
+  border: 1px solid #eee7dc;
+  border-radius: 8px;
+}
+
+.ethio-proposal-modal-done {
+  margin-top: 20px;
+  padding: 11px 25px;
+  background: #f4ad28;
+  border: none;
+  border-radius: 7px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  .ethio-proposals-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .ethio-proposals-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .ethio-proposal-details {
+    grid-template-columns: 1fr;
+  }
+
+  .ethio-proposals-list-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .ethio-proposal-card {
+    padding: 17px;
+  }
+}
+
+/* Professional proposal review modal */
+.ethio-proposal-modal-overlay{backdrop-filter:blur(4px);padding:24px}
+.ethio-proposal-modal{max-width:600px;max-height:min(88vh,820px);overflow-y:auto;padding:32px;border:1px solid #eee3d4;border-radius:18px;box-shadow:0 24px 70px rgba(28,22,13,.24)}
+.ethio-proposal-modal h2{margin:0 42px 8px 0;font-size:22px;font-weight:800;letter-spacing:-.35px;line-height:1.3}
+.ethio-proposal-modal h3{margin:0 0 22px;padding-bottom:19px;border-bottom:1px solid #eee7dc;font-size:16px;font-weight:750}
+.ethio-proposal-modal>p{display:flex;gap:12px;align-items:baseline;margin:0;padding:11px 0;border-bottom:1px solid #f1ede7;color:#4c4943;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.ethio-proposal-modal>p strong{flex:0 0 92px;color:#77717a;font-size:11px;font-weight:700}
+.ethio-proposal-cover-letter{margin-top:21px;padding:18px;border-color:#ece5d9;border-radius:12px;background:#fff}
+.ethio-proposal-cover-letter>strong{display:block;margin-bottom:9px;color:#805000;font-size:11px;font-weight:800;letter-spacing:.7px;text-transform:uppercase}
+.ethio-proposal-cover-letter p{margin:0;color:#4c4943;font-size:13px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}
+.ethio-proposal-modal .ethio-proposal-accept{display:flex;width:100%;min-height:45px;align-items:center;justify-content:center;gap:8px;margin-top:21px;border:1px solid #d99a25;border-radius:9px;background:#f4ad28;color:#151515;font-size:13px;font-weight:750;cursor:pointer;transition:transform .18s,box-shadow .18s}
+.ethio-proposal-modal .ethio-proposal-accept:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 6px 14px rgba(194,130,23,.18)}
+.ethio-proposal-modal .ethio-proposal-accept:disabled{opacity:.6;cursor:wait}
+.ethio-proposal-modal-close{display:grid;width:36px;height:36px;place-items:center;border-radius:9px;color:#51483d;transition:background .18s,transform .18s}
+.ethio-proposal-modal-close:hover{background:#f1eae0;transform:rotate(4deg)}
+.ethio-proposal-modal-done{width:100%;min-height:42px;margin-top:10px;padding:10px 20px;border:1px solid #e5dfd5;border-radius:9px;background:#fff;color:#51483d;font-size:12px;font-weight:700;cursor:pointer;transition:background .18s,border-color .18s}
+.ethio-proposal-modal-done:hover{border-color:#d9c59f;background:#fffaf1}
+.ethio-proposal-modal button:focus-visible{outline:3px solid rgba(217,154,37,.35);outline-offset:2px}
+@media(max-width:600px){.ethio-proposal-modal-overlay{align-items:flex-end;padding:10px}.ethio-proposal-modal{max-height:90vh;padding:23px 19px;border-radius:16px}.ethio-proposal-modal h2{font-size:20px}.ethio-proposal-modal>p strong{flex-basis:82px}}
+
+.ethio-contract-offer-modal { max-width: 700px; }
+.ethio-contract-offer-summary { margin: -8px 0 20px; color: #716b63; font-size: 13px; }
+.ethio-contract-field { display: flex; min-width: 0; flex-direction: column; gap: 7px; color: #51483d; font-size: 12px; font-weight: 700; }
+.ethio-contract-field input, .ethio-contract-field select { width: 100%; min-height: 42px; padding: 9px 11px; border: 1px solid #e5dfd5; border-radius: 8px; background: #fff; color: #252525; font: inherit; font-weight: 500; }
+.ethio-contract-field input:read-only { background: #f8f5ef; color: #6b6256; }
+.ethio-contract-field small, .ethio-contract-total-note { color: #77717a; font-size: 11px; font-weight: 400; line-height: 1.5; }
+.ethio-contract-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 15px; }
+.ethio-contract-milestones-heading { display: flex; justify-content: space-between; gap: 10px; margin: 18px 0 10px; color: #51483d; font-size: 12px; }
+.ethio-contract-milestones-heading span { color: #805b13; }
+.ethio-contract-milestone { display: grid; grid-template-columns: 1.2fr .8fr 1fr auto; align-items: end; gap: 10px; padding: 12px 0; border-top: 1px solid #eee7dc; }
+.ethio-contract-remove-milestone { display: grid; width: 38px; height: 42px; place-items: center; border: 1px solid #ead8d3; border-radius: 8px; background: #fff; color: #a33; cursor: pointer; }
+.ethio-contract-remove-milestone:disabled { opacity: .45; cursor: not-allowed; }
+.ethio-contract-add-milestone { display: inline-flex; align-items: center; gap: 7px; margin-top: 10px; padding: 9px 12px; border: 1px solid #e5dfd5; border-radius: 8px; background: #fff; color: #6b4d15; font-size: 12px; font-weight: 700; cursor: pointer; }
+.ethio-contract-form-error { margin: 14px 0 0; color: #a33232; font-size: 12px; }
+.ethio-contract-form-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+.ethio-contract-form-actions > button { min-height: 42px; margin: 0; }
+.ethio-contract-form-actions .ethio-proposal-accept { width: auto; padding: 0 15px; }
+.ethio-contract-form-actions .ethio-proposal-modal-done { width: auto; padding: 0 18px; }
+@media(max-width:650px){.ethio-contract-form-grid{grid-template-columns:1fr}.ethio-contract-milestone{grid-template-columns:1fr 1fr}.ethio-contract-remove-milestone{grid-column:2;justify-self:end}.ethio-contract-form-actions{flex-direction:column-reverse}.ethio-contract-form-actions>button{width:100%!important}}
+

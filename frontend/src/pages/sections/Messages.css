@@ -1,0 +1,79 @@
+.ethio-messages-page { width: min(100%, 1280px); margin: 0 auto; padding: clamp(16px, 2.5vw, 30px); color: #202938; }
+.ethio-messages-heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 22px; padding: 22px 24px; border: 1px solid #eee8dd; border-radius: 15px; background: radial-gradient(ellipse at 100% 0%, #fff5df 0, transparent 46%), #fff; box-shadow: 0 8px 28px rgba(45, 39, 28, .04); }
+.ethio-messages-heading > div > span { display: inline-flex; padding: 5px 8px; border: 1px solid #f0dfbc; border-radius: 999px; background: #fff9ed; color: #8d631c; font-size: 9px; font-weight: 800; letter-spacing: 1.1px; }
+.ethio-messages-heading h1 { margin: 9px 0 4px; color: #1d2431; font-size: clamp(25px, 3vw, 32px); letter-spacing: -.8px; }
+.ethio-messages-heading p { margin: 0; color: #727987; font-size: 13px; }
+.ethio-messages-refresh { display: grid; width: 42px; height: 42px; flex: 0 0 auto; place-items: center; border: 1px solid #ebe8e1; border-radius: 10px; background: #fff; color: #8c641e; cursor: pointer; }
+.ethio-messages-refresh:disabled { opacity: .6; cursor: wait; }
+.ethio-messages-alert { margin-bottom: 14px; padding: 12px 14px; border: 1px solid #eccaca; border-radius: 10px; background: #fff6f6; color: #9b3333; font-size: 12px; line-height: 1.5; }
+.ethio-messages-alert.safety { border-color: #eeddb9; background: #fff9ec; color: #795a24; }
+.ethio-messages-shell { display: grid; min-height: min(70vh, 710px); grid-template-columns: minmax(270px, 330px) minmax(0, 1fr); overflow: hidden; border: 1px solid #e9e7e2; border-radius: 15px; background: #fff; box-shadow: 0 8px 28px rgba(45, 39, 28, .045); }
+.ethio-messages-sidebar { min-width: 0; border-right: 1px solid #ece9e2; background: #fff; }
+.ethio-messages-sidebar-heading { display: flex; min-height: 75px; align-items: center; justify-content: space-between; padding: 15px 18px; border-bottom: 1px solid #f0eee9; color: #9b701e; }
+.ethio-messages-sidebar-heading h2 { margin: 0 0 4px; color: #252e3e; font-size: 15px; }
+.ethio-messages-sidebar-heading span { color: #838997; font-size: 10px; }
+.ethio-messages-conversation-list { max-height: calc(min(70vh, 710px) - 75px); overflow-y: auto; }
+.ethio-messages-conversation { display: flex; width: 100%; min-width: 0; align-items: center; gap: 11px; padding: 14px 13px; border-bottom: 1px solid #f2f0ec; background: #fff; transition: background .15s ease; }
+.ethio-messages-conversation:hover { background: #fdfbf7; }
+.ethio-messages-conversation.selected { background: #fff8e9; box-shadow: inset 3px 0 #dda12f; }
+.ethio-messages-conversation-select { display: flex; min-width: 0; flex: 1; align-items: center; justify-content: space-between; gap: 10px; padding: 0; border: 0; background: transparent; color: inherit; text-align: left; cursor: pointer; }
+.ethio-messages-avatar { display: grid; width: 40px; height: 40px; flex: 0 0 auto; place-items: center; border: 1px solid #f0dfbd; border-radius: 50%; background: linear-gradient(145deg, #fff7e7, #f7e8c9); color: #795714; font-size: 14px; font-weight: 800; }
+.ethio-messages-avatar img { display: block; width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
+.ethio-messages-conversation-copy { display: grid; min-width: 0; flex: 1; gap: 4px; }
+.ethio-messages-conversation-copy strong { overflow: hidden; color: #2a3343; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.ethio-messages-conversation-copy small { overflow: hidden; color: #93702e; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+.ethio-messages-conversation-copy > span { overflow: hidden; color: #858b96; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+.ethio-messages-conversation-meta { display: flex; align-self: flex-start; flex-direction: column; align-items: flex-end; gap: 8px; color: #9a9eaa; font-size: 9px; }
+.ethio-messages-conversation-meta i { width: 7px; height: 7px; border-radius: 50%; background: #d89b2d; }
+.ethio-messages-thread { display: flex; min-width: 0; min-height: 560px; flex-direction: column; background: #fff; }
+.ethio-messages-thread-header { display: flex; min-height: 75px; align-items: center; gap: 11px; padding: 13px 20px; border-bottom: 1px solid #f0eee9; }
+.ethio-messages-thread-header > div { display: grid; min-width: 0; gap: 4px; }
+.ethio-messages-thread-header > div strong { overflow: hidden; color: #252e3e; font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
+.ethio-messages-thread-header > div span { overflow: hidden; color: #818795; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+.ethio-messages-back { display: none; width: 34px; height: 34px; place-items: center; border: 1px solid #ece8df; border-radius: 8px; background: #fff; color: #4e5869; }
+.ethio-messages-secure { margin-left: auto; color: #568260; }
+.ethio-messages-safety { display: flex; align-items: flex-start; gap: 8px; margin: 13px 20px 0; padding: 10px 12px; border: 1px solid #ede6d7; border-radius: 9px; background: #fdfaf3; color: #756542; font-size: 10px; line-height: 1.5; }
+.ethio-messages-safety svg { flex: 0 0 auto; color: #a67a29; }
+.ethio-messages-history { display: flex; min-height: 300px; flex: 1; flex-direction: column; gap: 10px; overflow-y: auto; padding: 20px clamp(14px, 4vw, 42px); background: linear-gradient(#fff, #fdfcf9); }
+.ethio-message-row { display: flex; justify-content: flex-start; }
+.ethio-message-row.mine { justify-content: flex-end; }
+.ethio-message-bubble { max-width: min(78%, 520px); padding: 10px 13px 7px; border: 1px solid #ece9e2; border-radius: 4px 13px 13px 13px; background: #fff; box-shadow: 0 2px 6px rgba(24, 31, 43, .025); }
+.ethio-message-row.mine .ethio-message-bubble { border-color: #f0dfbd; border-radius: 13px 4px 13px 13px; background: #fff7e6; }
+.ethio-message-bubble p { margin: 0; color: #333d4d; font-size: 12px; line-height: 1.55; overflow-wrap: anywhere; white-space: pre-wrap; }
+.ethio-message-bubble footer { display: flex; justify-content: flex-end; align-items: center; gap: 4px; margin-top: 6px; color: #9196a0; font-size: 9px; }
+.ethio-message-row.mine .ethio-message-bubble footer svg { color: #7689a5; }
+.ethio-messages-composer { margin: 0 16px 15px; padding: 10px 11px 9px; border: 1px solid #e7e4dc; border-radius: 12px; background: #fff; box-shadow: 0 3px 12px rgba(31, 37, 48, .035); }
+.ethio-messages-composer textarea { display: block; width: 100%; min-height: 55px; max-height: 160px; resize: vertical; border: 0; outline: 0; background: transparent; color: #293244; font: inherit; font-size: 12px; line-height: 1.55; }
+.ethio-messages-composer textarea::placeholder { color: #9a9eaa; }
+.ethio-messages-composer > div { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 8px; border-top: 1px solid #f1efea; color: #9297a1; font-size: 9px; }
+.ethio-messages-composer > div small { color: #a1a5ad; font-size: inherit; }
+.ethio-messages-composer button { display: inline-flex; min-height: 35px; align-items: center; justify-content: center; gap: 7px; padding: 0 13px; border: 1px solid #d49a32; border-radius: 8px; background: #f1ad35; color: #34250c; font-size: 11px; font-weight: 750; cursor: pointer; }
+.ethio-messages-composer button:disabled { border-color: #e8e5de; background: #f1f0ed; color: #a3a5aa; cursor: not-allowed; }
+.ethio-messages-send-loading { width: 15px; height: 15px; border: 2px solid rgba(52,37,12,.25); border-top-color: #34250c; border-radius: 50%; animation: ethio-message-spin .7s linear infinite; }
+@keyframes ethio-message-spin { to { transform: rotate(360deg); } }
+.ethio-messages-list-state, .ethio-messages-history-state, .ethio-messages-thread-placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; color: #858b96; text-align: center; }
+.ethio-messages-list-state { min-height: 260px; padding: 24px 20px; }
+.ethio-messages-list-state > strong, .ethio-messages-history-state > strong { margin-top: 11px; color: #364052; font-size: 12px; }
+.ethio-messages-list-state p, .ethio-messages-history-state p, .ethio-messages-thread-placeholder p { max-width: 240px; margin: 6px 0 0; color: #858b96; font-size: 10px; line-height: 1.6; }
+.ethio-messages-list-state > button { margin-top: 15px; padding: 8px 11px; border: 1px solid #e9d7b4; border-radius: 8px; background: #fff8e9; color: #75561e; font-size: 10px; font-weight: 700; cursor: pointer; }
+.ethio-messages-empty-icon { display: grid; width: 48px; height: 48px; place-items: center; border: 1px solid #f0e1c4; border-radius: 15px; background: #fff8ea; color: #a57a2b; }
+.ethio-messages-thread-placeholder { flex: 1; padding: 30px; }
+.ethio-messages-thread-placeholder h2 { margin: 15px 0 0; color: #354052; font-size: 16px; }
+.ethio-messages-history-state { flex: 1; min-height: 200px; }
+@media (max-width: 760px) {
+  .ethio-messages-page { padding: 15px 12px; }
+  .ethio-messages-heading { padding: 18px; }
+  .ethio-messages-shell { min-height: 68vh; grid-template-columns: minmax(0, 1fr); }
+  .ethio-messages-shell.has-active .ethio-messages-sidebar.mobile-hidden { display: none; }
+  .ethio-messages-thread { min-height: 68vh; }
+  .ethio-messages-thread.no-thread { display: none; }
+  .ethio-messages-back { display: grid; }
+  .ethio-messages-conversation-list { max-height: 68vh; }
+  .ethio-messages-composer { margin: 0 10px 10px; }
+}
+@media (max-width: 440px) {
+  .ethio-messages-composer > div small { display: none; }
+  .ethio-messages-thread-header { padding-inline: 11px; }
+  .ethio-messages-safety { margin-inline: 11px; }
+  .ethio-message-bubble { max-width: 88%; }
+}

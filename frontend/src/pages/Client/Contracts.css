@@ -1,0 +1,75 @@
+
+.ethio-client-contracts {
+  width: 100%;
+}
+
+.ethio-client-contracts-heading h1 {
+  color: #151515;
+  font-size: 26px;
+  margin-bottom: 8px;
+}
+.ethio-client-contracts-kicker { display: inline-flex; padding: 5px 8px; border: 1px solid #f0dfbc; border-radius: 999px; background: #fff9ed; color: #8d631c; font-size: 9px; font-weight: 800; letter-spacing: 1.2px; }
+
+.ethio-client-contracts-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.ethio-client-contracts-heading button {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 1px solid #eee7dc;
+  border-radius: 9px;
+  background: #fff;
+  color: #8b641e;
+  cursor: pointer;
+}
+
+.ethio-client-contract-list { display: grid; gap: 14px; }
+.ethio-client-contract-card { padding: 20px; border: 1px solid #eee7dc; border-radius: 12px; background: #fff; }
+.ethio-client-contract-workroom { display: inline-flex; min-height: 38px; align-items: center; gap: 8px; margin-top: 15px; padding: 0 13px; border: 1px solid #d9a13e; border-radius: 8px; background: #f4ad28; color: #30230d; font-size: 11px; font-weight: 750; cursor: pointer; }
+.ethio-client-contract-workroom:hover { background: #e7a020; }
+.ethio-client-contract-workroom:focus-visible { outline: 3px solid rgba(217, 155, 36, .3); outline-offset: 2px; }
+.ethio-client-contract-card-heading { display: flex; align-items: center; gap: 12px; }
+.ethio-client-contract-card-heading > svg { flex: 0 0 auto; color: #bd861f; }
+.ethio-client-contract-card-heading h2 { margin: 0; color: #151515; font-size: 16px; }
+.ethio-client-contract-card-heading p { margin: 5px 0 0; color: #77717a; font-size: 13px; }
+.ethio-client-contract-status { margin-left: auto; padding: 6px 9px; border-radius: 999px; background: #fff3d7; color: #805b13; font-size: 11px; font-weight: 700; white-space: nowrap; }
+.ethio-client-contract-status.active { background: #e8f7ed; color: #26713d; }
+.ethio-client-contract-details { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 17px; padding-top: 14px; border-top: 1px solid #f0ebe3; color: #615b53; font-size: 12px; }
+.ethio-client-contract-details span { display: inline-flex; align-items: center; gap: 6px; }
+.ethio-client-contract-details svg { color: #bd861f; }
+.ethio-client-contracts-error { margin: 0 0 16px; color: #a33232; }
+
+.ethio-client-contracts-heading p {
+  color: #77717a;
+  margin-bottom: 25px;
+}
+
+.ethio-client-contracts-empty {
+  padding: 55px 20px;
+  text-align: center;
+  background: #fff;
+  border: 1px solid #eee7dc;
+  border-radius: 12px;
+}
+
+.ethio-client-contracts-empty button {
+  margin-top: 18px;
+  padding: 11px 20px;
+  border: none;
+  border-radius: 7px;
+  background: #f4ad28;
+  color: #151515;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (max-width: 560px) {
+  .ethio-client-contract-card-heading { align-items: flex-start; flex-wrap: wrap; }
+  .ethio-client-contract-status { margin-left: 31px; }
+}

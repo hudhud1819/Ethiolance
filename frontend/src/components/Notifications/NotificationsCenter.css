@@ -1,0 +1,12 @@
+@import "../../pages/Client/Notifications.css";
+
+.ethio-notifications-error { margin: 12px 20px; padding: 11px 13px; border: 1px solid #efcaca; border-radius: 9px; background: #fff6f6; color: #963d3d; font-size: 12px; }
+.ethio-notifications-load-more { display: flex; min-height: 40px; align-items: center; justify-content: center; gap: 8px; margin: 16px auto 2px; padding: 0 16px; border: 1px solid #e7dfcf; border-radius: 9px; background: #fff; color: #71551e; font-size: 11px; font-weight: 700; cursor: pointer; }
+.ethio-notifications-load-more:hover { border-color: #d9bd87; background: #fffbf3; }
+.ethio-notifications-load-more:disabled { opacity: .6; cursor: wait; }
+.ethio-notification-item[role="button"] { cursor: pointer; transition: background .15s ease, border-color .15s ease; }
+.ethio-notification-item[role="button"]:hover { background: #fffdf8; }
+.ethio-notification-item[role="button"]:focus-visible { outline: 3px solid rgba(217, 155, 36, .27); outline-offset: -3px; }
+.ethio-notification-item-actions button:disabled { opacity: .45; cursor: wait; }
+.ethio-notifications-header-icon > span { display: grid; min-width: 19px; height: 19px; place-items: center; padding: 0 4px; border-radius: 999px; background: #d89416; color: #fff; font-size: 9px; font-weight: 800; }
+@media (max-width: 600px) { .ethio-notifications { padding: 18px 12px; } .ethio-notifications-error { margin-inline: 12px; } }

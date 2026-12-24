@@ -1,0 +1,409 @@
+
+/* =========================================
+   ETHIOLANCE NAVBAR
+   Compact + Larger Logo
+========================================= */
+
+.navbar {
+  width: 100%;
+  height: 78px;
+  position: relative;
+  z-index: 1000;
+  background: #fff;
+}
+
+
+.nav-container {
+  width: 96%;
+  max-width: 1550px;
+  height: 100%;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* =========================================
+   LOGO
+========================================= */
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.brand-emblem {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.brand-wordmark {
+  width: 125px;
+  height: auto;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+/* =========================================
+   DESKTOP NAVIGATION
+========================================= */
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 5px;
+
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 40px;
+
+  background: rgba(255, 255, 255, 0.68);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+
+  box-shadow: 0 6px 25px rgba(50, 30, 20, 0.04);
+}
+
+.nav-link,
+.nav-links > a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  padding: 10px 9px;
+
+  color: #222126;
+  font-size: 11px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+
+  border-radius: 30px;
+  transition: all 0.25s ease;
+}
+
+.nav-link:hover,
+.nav-links > a:hover {
+  background: #fff0d0;
+  color: #b77a0c;
+}
+
+.nav-link.active {
+  background: linear-gradient(120deg, #ffe9ae, #ffc85d);
+  color: #171719;
+  box-shadow: 0 4px 10px rgba(221, 157, 37, 0.15);
+}
+
+/* =========================================
+   RIGHT ACTIONS
+========================================= */
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+/* Search */
+
+.nav-search {
+  width: 175px;
+  height: 39px;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 11px;
+
+  border-radius: 30px;
+  border: 1px solid #f0e9e4;
+
+  background: #ffffff;
+  color: #89848e;
+  box-shadow: 0 5px 15px rgba(30, 20, 10, 0.05);
+}
+
+.nav-search-submit {
+  display: grid;
+  flex: 0 0 25px;
+  width: 25px;
+  height: 25px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: #fff1d4;
+  color: #805000;
+  cursor: pointer;
+}
+
+.nav-search input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #222;
+  font-size: 11px;
+}
+
+.nav-search input::placeholder {
+  color: #89848e;
+}
+
+.mobile-nav-search { display: none; }
+
+/* Login */
+
+.nav-login,
+.login-link {
+  padding: 10px 14px;
+  border-radius: 30px;
+
+  background: #171719;
+  color: #ffffff;
+
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+
+  transition: 0.2s;
+}
+
+.nav-login:hover,
+.login-link:hover {
+  background: #333;
+  transform: translateY(-2px);
+}
+
+/* Register */
+
+.nav-register,
+.nav-signup {
+  padding: 10px 15px;
+
+  border: 1px solid #eab23c;
+  border-radius: 30px;
+
+  background: linear-gradient(120deg, #ffe6a0, #ffbd43);
+  color: #171719;
+
+  font-size: 11px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+
+  box-shadow: 0 4px 12px rgba(230, 166, 45, 0.2);
+  transition: 0.2s;
+}
+
+.nav-register:hover,
+.nav-signup:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 17px rgba(230, 166, 45, 0.3);
+}
+
+/* =========================================
+   MOBILE MENU BUTTON
+========================================= */
+
+.nav-menu-toggle,
+.menu-toggle {
+  display: none;
+
+  width: 40px;
+  height: 40px;
+
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #f0e5d8;
+  border-radius: 12px;
+
+  background: #ffffff;
+  color: #171719;
+  cursor: pointer;
+}
+
+.mobile-nav-actions {
+  display: none;
+}
+
+/* =========================================
+   TABLET / SMALL DESKTOP
+========================================= */
+
+@media (max-width: 1250px) {
+  .nav-container {
+    width: 97%;
+    gap: 7px;
+  }
+
+  .brand-emblem {
+    width: 43px;
+    height: 43px;
+  }
+
+  .brand-wordmark {
+    width: 110px;
+  }
+
+  .nav-link,
+  .nav-links > a {
+    padding: 9px 7px;
+    font-size: 10px;
+  }
+
+  .nav-search {
+    width: 145px;
+  }
+
+  .nav-actions {
+    gap: 5px;
+  }
+
+  .nav-login,
+  .login-link,
+  .nav-register,
+  .nav-signup {
+    padding: 9px 11px;
+    font-size: 10px;
+  }
+}
+
+/* =========================================
+   MOBILE NAVIGATION
+========================================= */
+
+@media (max-width: 1000px) {
+  .navbar {
+    height: 72px;
+  }
+
+  .nav-container {
+    width: 92%;
+  }
+
+  .nav-menu-toggle,
+  .menu-toggle {
+    display: flex;
+    order: 3;
+  }
+
+  .nav-actions {
+    margin-left: auto;
+  }
+
+  .nav-search,
+  .nav-login,
+  .login-link {
+    display: none;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 65px;
+    left: 4%;
+    right: 4%;
+
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+
+    padding: 15px;
+
+    border: 1px solid #f0e5d8;
+    border-radius: 18px;
+
+    background: #fffdfb;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+  }
+
+  .nav-links.nav-open {
+    display: flex;
+  }
+
+  .mobile-nav-search { display: flex; width: 100%; height: 43px; }
+
+  .nav-link,
+  .nav-links > a {
+    justify-content: flex-start;
+    padding: 13px 15px;
+    font-size: 13px;
+  }
+
+  .mobile-nav-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    margin-top: 10px;
+    padding-top: 12px;
+
+    border-top: 1px solid #eee5dc;
+  }
+
+  .mobile-nav-actions a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 12px;
+    border-radius: 10px;
+
+    text-align: center;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 13px;
+  }
+
+  .mobile-nav-actions a:first-child {
+    background: #f5f1eb;
+    color: #171719;
+  }
+
+  .mobile-nav-actions a:last-child {
+    background: linear-gradient(120deg, #ffe6a0, #ffbd43);
+    color: #171719;
+  }
+}
+
+/* =========================================
+   SMALL PHONES
+========================================= */
+
+@media (max-width: 480px) {
+  .navbar {
+    height: 68px;
+  }
+
+  .brand {
+    gap: 2px;
+  }
+
+  .brand-emblem {
+    width: 36px;
+    height: 36px;
+  }
+
+  .brand-wordmark {
+    width: 95px;
+  }
+
+  .nav-register,
+  .nav-signup {
+    padding: 9px 12px;
+    font-size: 10px;
+  }
+}
