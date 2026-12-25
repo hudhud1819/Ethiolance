@@ -6,3 +6,5 @@ dist/
 backend/.env
 frontend/.env
 frontend/.env.local
+.vercel
+.env*
